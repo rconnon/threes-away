@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threes Away Tracker</title>
+<style>
+  :root {
+    --bg: #f6f5f2;
+    --card: #ffffff;
+    --ink: #1d1d1f;
+    --muted: #6e6e73;
+    --line: #e3e2de;
+    --accent: #2f6f4f;
+    --accent-ink: #ffffff;
+    --win: #1e7a46;
+    --loss: #b3382f;
+    --chip: #eceae5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171716;
+      --card: #232322;
+      --ink: #f2f1ee;
+      --muted: #a4a39e;
+      --line: #3a3936;
+      --accent: #4b9a72;
+      --accent-ink: #10130f;
+      --win: #6ecb96;
+      --loss: #e8827a;
+      --chip: #2f2f2d;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 480px; margin: 0 auto; padding: 16px 16px 48px; }
+  h1 { font-size: 1.35rem; margin: 8px 0 2px; }
+  .sub { color: var(--muted); font-size: 0.85rem; margin: 0 0 18px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .card h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 10px; }
+  label { display: block; font-size: 0.85rem; color: var(--muted); margin: 10px 0 4px; }
+  input[type="text"], input[type="number"] {
+    width: 100%;
+    font-size: 1.05rem;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  .num-row { display: flex; gap: 12px; }
+  .num-row > div { flex: 1; }
+  .player-row { display: flex; gap: 8px; margin-bottom: 8px; }
+  .player-row input { flex: 1; }
+  button {
+    font: inherit;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn-primary {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-primary:disabled { opacity: 0.45; cursor: default; }
+  .btn-ghost {
+    padding: 10px 14px;
+    background: var(--chip);
+    color: var(--ink);
+    font-size: 0.95rem;
+  }
+  .btn-x {
+    background: none;
+    color: var(--muted);
+    font-size: 1.2rem;
+    padding: 6px 10px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    padding: 12px 18px;
+    font-size: 1.05rem;
+    background: var(--chip);
+    color: var(--ink);
+    border-radius: 999px;
+  }
+  .chip.sel-win { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  .chip.sel-loss { background: var(--loss); color: #fff; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.98rem; }
+  th { text-align: left; font-weight: 500; color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 4px 6px; }
+  td { padding: 8px 6px; border-top: 1px solid var(--line); }
+  th.r, td.r { text-align: right; }
+  .pos { color: var(--win); font-weight: 600; }
+  .neg { color: var(--loss); font-weight: 600; }
+  .hist-item { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; border-top: 1px solid var(--line); font-size: 0.95rem; }
+  .hist-item:first-of-type { border-top: none; }
+  .hist-item .who { flex: 1; }
+  .hist-item .rn { color: var(--muted); margin-right: 8px; }
+  .banner {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+    text-align: center;
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+  .settle-item { padding: 8px 0; border-top: 1px solid var(--line); font-size: 1rem; }
+  .settle-item:first-of-type { border-top: none; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .err { color: var(--loss); font-size: 0.9rem; margin: 8px 0 0; min-height: 1.2em; }
+  .hint { color: var(--muted); font-size: 0.82rem; margin-top: 10px; }
+  .topbar { display: flex; justify-content: space-between; align-items: baseline; }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script id="logic">
+/* Pure game/betting logic — kept in its own script block so test.js can
+   extract and run it under node. */
+(function (global) {
+  'use strict';
+
+  // players: [{id, name}], rounds: [{winner: id, loser: id}], stake: number
+  // Returns {id: {wins, losses, net}} for every player.
+  function computeTotals(players, rounds, stake) {
+    const totals = {};
+    for (const p of players) totals[p.id] = { wins: 0, losses: 0, net: 0 };
+    for (const r of rounds) {
+      if (!(r.winner in totals) || !(r.loser in totals) || r.winner === r.loser) continue;
+      totals[r.winner].wins += 1;
+      totals[r.winner].net += stake;
+      totals[r.loser].losses += 1;
+      totals[r.loser].net -= stake;
+    }
+    return totals;
+  }
+
+  // Nets the round-by-round debts between each pair of players.
+  // Returns [{from: id, to: id, amount}] with amount > 0.
+  function computeSettlements(rounds, stake) {
+    const pair = new Map(); // "lowId|highId" -> amount highId owes lowId (may be negative)
+    for (const r of rounds) {
+      if (r.winner === r.loser) continue;
+      const low = Math.min(r.winner, r.loser);
+      const high = Math.max(r.winner, r.loser);
+      const key = low + '|' + high;
+      const owedToLow = r.winner === low ? stake : -stake;
+      pair.set(key, (pair.get(key) || 0) + owedToLow);
+    }
+    const out = [];
+    for (const [key, amount] of pair) {
+      if (amount === 0) continue;
+      const [low, high] = key.split('|').map(Number);
+      if (amount > 0) out.push({ from: high, to: low, amount });
+      else out.push({ from: low, to: high, amount: -amount });
+    }
+    out.sort((a, b) => b.amount - a.amount || a.from - b.from);
+    return out;
+  }
+
+  function validateRound(winner, loser) {
+    if (winner == null || loser == null) return 'Pick both a winner and a loser.';
+    if (winner === loser) return 'Winner and loser must be different players.';
+    return null;
+  }
+
+  global.ThreesLogic = { computeTotals, computeSettlements, validateRound };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+'use strict';
+const { computeTotals, computeSettlements, validateRound } = window.ThreesLogic;
+const STORE_KEY = 'threes-away-tracker-v1';
+
+let state = load() || freshState();
+let pick = { winner: null, loser: null };
+let pickError = '';
+
+function freshState() {
+  return {
+    phase: 'setup',
+    players: [{ id: 1, name: '' }, { id: 2, name: '' }],
+    nextId: 3,
+    totalRounds: 5,
+    stake: 1,
+    currency: '$',
+    rounds: []
+  };
+}
+function load() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) { return null; }
+}
+function save() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+function set(fn) { fn(); save(); render(); }
+
+function money(n) {
+  const abs = Math.abs(n);
+  const s = state.currency + (Number.isInteger(abs) ? abs : abs.toFixed(2));
+  return n < 0 ? '−' + s : s;
+}
+function nameOf(id) {
+  const p = state.players.find(p => p.id === id);
+  return p ? p.name : '?';
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+/* ---------- setup screen ---------- */
+function renderSetup() {
+  const rows = state.players.map((p, i) => `
+    <div class="player-row">
+      <input type="text" placeholder="Player ${i + 1}" value="${esc(p.name)}"
+             oninput="onName(${p.id}, this.value)">
+      ${state.players.length > 2 ? `<button class="btn-x" onclick="removePlayer(${p.id})" aria-label="Remove player">&times;</button>` : ''}
+    </div>`).join('');
+
+  return `
+    <h1>Threes Away</h1>
+    <p class="sub">Low score wins the round &middot; loser pays the winner</p>
+    <div class="card">
+      <h2>Players</h2>
+      ${rows}
+      <button class="btn-ghost" onclick="addPlayer()">+ Add player</button>
+    </div>
+    <div class="card">
+      <h2>Game settings</h2>
+      <div class="num-row">
+        <div>
+          <label>Rounds</label>
+          <input type="number" min="1" inputmode="numeric" value="${state.totalRounds}"
+                 oninput="onNum('totalRounds', this.value)">
+        </div>
+        <div>
+          <label>Stake per round</label>
+          <input type="number" min="0" step="0.5" inputmode="decimal" value="${state.stake}"
+                 oninput="onNum('stake', this.value)">
+        </div>
+        <div style="max-width:72px">
+          <label>Symbol</label>
+          <input type="text" maxlength="3" value="${esc(state.currency)}"
+                 oninput="onCurrency(this.value)">
+        </div>
+      </div>
+    </div>
+    <p class="err">${esc(pickError)}</p>
+    <button class="btn-primary" onclick="startGame()">Start game</button>`;
+}
+
+function onName(id, v) {
+  const p = state.players.find(p => p.id === id);
+  if (p) { p.name = v; save(); }
+}
+function onNum(key, v) {
+  const n = Number(v);
+  if (Number.isFinite(n) && n >= 0) { state[key] = n; save(); }
+}
+function onCurrency(v) { state.currency = v; save(); }
+function addPlayer() {
+  set(() => { state.players.push({ id: state.nextId++, name: '' }); });
+}
+function removePlayer(id) {
+  set(() => { state.players = state.players.filter(p => p.id !== id); });
+}
+function startGame() {
+  const named = state.players
+    .map(p => ({ id: p.id, name: p.name.trim() }))
+    .filter(p => p.name);
+  if (named.length < 2) { pickError = 'Enter at least two player names.'; render(); return; }
+  const names = named.map(p => p.name.toLowerCase());
+  if (new Set(names).size !== names.length) { pickError = 'Player names must be unique.'; render(); return; }
+  if (!(state.totalRounds >= 1)) { pickError = 'Rounds must be at least 1.'; render(); return; }
+  pickError = '';
+  set(() => { state.players = named; state.phase = 'playing'; state.rounds = []; });
+}
+
+/* ---------- game screen ---------- */
+function renderGame() {
+  const done = state.rounds.length >= state.totalRounds;
+  const totals = computeTotals(state.players, state.rounds, state.stake);
+  const roundNo = Math.min(state.rounds.length + 1, state.totalRounds);
+
+  let top;
+  if (done) {
+    const settlements = computeSettlements(state.rounds, state.stake);
+    const settleHtml = settlements.length
+      ? settlements.map(s => `<div class="settle-item"><strong>${esc(nameOf(s.from))}</strong> pays <strong>${esc(nameOf(s.to))}</strong> ${money(s.amount)}</div>`).join('')
+      : '<div class="settle-item">All square &mdash; nobody owes anything.</div>';
+    top = `
+      <div class="banner">Game over &mdash; time to settle up</div>
+      <div class="card">
+        <h2>Who pays whom</h2>
+        ${settleHtml}
+        <div class="actions">
+          <button class="btn-ghost" onclick="extraRound()">+ Play one more round</button>
+          <button class="btn-ghost" onclick="rematch()">Rematch (same players)</button>
+        </div>
+      </div>`;
+  } else {
+    top = `
+      <div class="card">
+        <div class="topbar">
+          <h2 style="margin:0">Round ${roundNo} of ${state.totalRounds}</h2>
+          <span class="sub" style="margin:0">${money(state.stake)} a round</span>
+        </div>
+        <label>Winner (lowest score)</label>
+        <div class="chips">${chipRow('winner')}</div>
+        <label>Loser (highest score)</label>
+        <div class="chips">${chipRow('loser')}</div>
+        <p class="err">${esc(pickError)}</p>
+        <button class="btn-primary" onclick="recordRound()" ${pick.winner == null || pick.loser == null ? 'disabled' : ''}>Record round</button>
+        <p class="hint">Tied for low? Roll off and record the roll-off winner.</p>
+      </div>`;
+  }
+
+  const standings = [...state.players]
+    .sort((a, b) => totals[b.id].net - totals[a.id].net)
+    .map(p => {
+      const t = totals[p.id];
+      const cls = t.net > 0 ? 'pos' : t.net < 0 ? 'neg' : '';
+      return `<tr><td>${esc(p.name)}</td><td class="r">${t.wins}</td><td class="r">${t.losses}</td><td class="r ${cls}">${money(t.net)}</td></tr>`;
+    }).join('');
+
+  const hist = state.rounds.map((r, i) => `
+    <div class="hist-item">
+      <span class="who"><span class="rn">R${i + 1}</span><strong>${esc(nameOf(r.winner))}</strong> beat ${esc(nameOf(r.loser))}</span>
+      <button class="btn-x" onclick="deleteRound(${i})" aria-label="Delete round ${i + 1}">&times;</button>
+    </div>`).join('');
+
+  return `
+    <h1>Threes Away</h1>
+    <p class="sub">Low score wins the round &middot; loser pays the winner</p>
+    ${top}
+    <div class="card">
+      <h2>Standings</h2>
+      <table>
+        <tr><th>Player</th><th class="r">W</th><th class="r">L</th><th class="r">Net</th></tr>
+        ${standings}
+      </table>
+    </div>
+    ${state.rounds.length ? `<div class="card"><h2>Rounds</h2>${hist}</div>` : ''}
+    <div class="actions">
+      <button class="btn-ghost" onclick="newGame()">New game</button>
+    </div>`;
+}
+
+function chipRow(role) {
+  return state.players.map(p => {
+    const sel = pick[role] === p.id ? (role === 'winner' ? 'sel-win' : 'sel-loss') : '';
+    return `<button class="chip ${sel}" onclick="pickPlayer('${role}', ${p.id})">${esc(p.name)}</button>`;
+  }).join('');
+}
+function pickPlayer(role, id) {
+  pick[role] = pick[role] === id ? null : id;
+  pickError = '';
+  render();
+}
+function recordRound() {
+  const err = validateRound(pick.winner, pick.loser);
+  if (err) { pickError = err; render(); return; }
+  pickError = '';
+  set(() => { state.rounds.push({ winner: pick.winner, loser: pick.loser }); });
+  pick = { winner: null, loser: null };
+  render();
+}
+function deleteRound(i) {
+  set(() => { state.rounds.splice(i, 1); });
+}
+function extraRound() {
+  set(() => { state.totalRounds += 1; });
+}
+function rematch() {
+  if (!confirm('Start a rematch? This clears the rounds and money for this game.')) return;
+  set(() => { state.rounds = []; });
+}
+function newGame() {
+  if (!confirm('Start a new game? This clears players, rounds and money.')) return;
+  pick = { winner: null, loser: null };
+  pickError = '';
+  set(() => { state = freshState(); });
+}
+
+function render() {
+  document.getElementById('app').innerHTML =
+    state.phase === 'setup' ? renderSetup() : renderGame();
+}
+render();
+</script>
+</body>
+</html>
