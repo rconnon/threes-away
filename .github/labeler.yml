@@ -1,0 +1,6 @@
+frontend:
+  - changed-files:
+      - any-glob-to-any-file: ['index.html']
+test:
+  - changed-files:
+      - any-glob-to-any-file: ['test.js']
