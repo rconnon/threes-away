@@ -1,6 +1,16 @@
 'use strict';
 const assert = require('node:assert');
-const { computeTotals, computeSettlements, validateRound } = require('./logic.js');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+// The app is a single self-contained index.html; the pure logic lives in the
+// <script id="logic"> block. Extract and run it to get ThreesLogic.
+const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+const match = html.match(/<script id="logic">([\s\S]*?)<\/script>/);
+assert.ok(match, 'could not find <script id="logic"> block in index.html');
+vm.runInThisContext(match[1]);
+const { computeTotals, computeSettlements, validateRound } = globalThis.ThreesLogic;
 
 const players = [
   { id: 1, name: 'Alice' },
