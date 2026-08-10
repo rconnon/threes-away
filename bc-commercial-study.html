@@ -1,0 +1,1149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BC Commercial Licence Study Guide — Classes 1–4</title>
+<style>
+:root{
+  --bg:#f4f6fa; --panel:#ffffff; --panel-2:#eef1f7; --ink:#16202e; --ink-2:#53627a;
+  --line:#d9e0ec; --accent:#1d5fd6; --accent-ink:#ffffff; --good:#137a4a; --good-bg:#e2f5ea;
+  --bad:#b3261e; --bad-bg:#fdeceb; --warn:#8a5a00; --warn-bg:#fdf3dd; --shadow:0 1px 2px rgba(16,32,60,.06),0 8px 24px rgba(16,32,60,.07);
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1319; --panel:#161d26; --panel-2:#1e2732; --ink:#e8edf5; --ink-2:#9dabbf;
+    --line:#2a3644; --accent:#5a9bff; --accent-ink:#08111f; --good:#5fd39a; --good-bg:#122c22;
+    --bad:#ff8b83; --bad-bg:#2e1917; --warn:#f0c264; --warn-bg:#2c2313;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1319; --panel:#161d26; --panel-2:#1e2732; --ink:#e8edf5; --ink-2:#9dabbf;
+  --line:#2a3644; --accent:#5a9bff; --accent-ink:#08111f; --good:#5fd39a; --good-bg:#122c22;
+  --bad:#ff8b83; --bad-bg:#2e1917; --warn:#f0c264; --warn-bg:#2c2313;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:860px;margin:0 auto;padding:16px 16px 72px}
+header.top{display:flex;align-items:center;gap:12px;padding:14px 0 18px;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:-.02em;font-size:18px;margin-right:auto}
+.brand small{display:block;font-weight:500;font-size:12px;color:var(--ink-2);letter-spacing:0}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 14px;box-shadow:var(--shadow)}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:600}
+.btn.ghost{background:transparent;box-shadow:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px}
+.grid{display:grid;gap:12px}
+@media(min-width:640px){.grid.two{grid-template-columns:1fr 1fr}}
+h1{font-size:24px;letter-spacing:-.02em;margin:.2em 0 .3em}
+h2{font-size:19px;letter-spacing:-.01em;margin:.2em 0 .5em}
+h3{font-size:15px;margin:.4em 0 .3em}
+p.lede{color:var(--ink-2);margin:.2em 0 1.1em}
+.muted{color:var(--ink-2)}
+.tiny{font-size:12.5px}
+.hidden{display:none !important}
+
+/* class picker */
+.classcard{text-align:left;width:100%;display:block;background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--r);padding:16px;box-shadow:var(--shadow);transition:transform .08s ease,border-color .12s}
+.classcard:hover{border-color:var(--accent);transform:translateY(-1px)}
+.classcard .k{display:flex;align-items:baseline;gap:10px}
+.classcard .k b{font-size:19px;letter-spacing:-.02em}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;
+  background:var(--panel-2);color:var(--ink-2);border:1px solid var(--line);white-space:nowrap}
+.pill.accent{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.pill.good{background:var(--good-bg);color:var(--good);border-color:transparent}
+.pill.bad{background:var(--bad-bg);color:var(--bad);border-color:transparent}
+.pill.warn{background:var(--warn-bg);color:var(--warn);border-color:transparent}
+
+/* modes */
+.mode{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;background:var(--panel);
+  border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+.mode:hover{border-color:var(--accent)}
+.mode .ico{font-size:26px;line-height:1;flex:0 0 auto;width:44px;height:44px;display:grid;place-items:center;
+  background:var(--panel-2);border-radius:12px}
+
+/* flashcards */
+.fcard{min-height:230px;display:flex;flex-direction:column;justify-content:center;text-align:center;
+  padding:28px 22px;cursor:pointer;user-select:none}
+.fcard .side{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);margin-bottom:10px}
+.fcard .front{font-size:20px;font-weight:600;letter-spacing:-.01em}
+.fcard .back{font-size:16.5px;text-align:left;white-space:pre-line}
+.fcard .prompt-recap{font-size:14.5px;font-weight:600;color:var(--ink-2);text-align:left;
+  padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.fcard ul{text-align:left;margin:.4em 0;padding-left:1.2em}
+
+/* quiz */
+.qtext{font-size:17.5px;font-weight:600;letter-spacing:-.01em;margin:6px 0 14px}
+.opt{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;background:var(--panel);
+  border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin-bottom:9px}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .lt{flex:0 0 auto;width:24px;height:24px;border-radius:7px;background:var(--panel-2);display:grid;
+  place-items:center;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.opt.correct{border-color:var(--good);background:var(--good-bg)}
+.opt.correct .lt{background:var(--good);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .lt{background:var(--bad);color:#fff}
+.opt.picked{border-color:var(--accent)}
+.expl{border-left:3px solid var(--accent);background:var(--panel-2);padding:11px 13px;border-radius:0 10px 10px 0;
+  margin-top:6px;font-size:14.5px}
+.bar{height:7px;background:var(--panel-2);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.bar>i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .25s}
+.bar.good>i{background:var(--good)} .bar.bad>i{background:var(--bad)} .bar.warn>i{background:var(--warn)}
+.qmeta{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:var(--ink-2);margin-bottom:7px}
+
+/* results / readiness */
+.score{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.kpi{display:grid;gap:4px}
+.kpi .n{font-size:26px;font-weight:700;letter-spacing:-.02em}
+.tlist{display:grid;gap:10px}
+.trow{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+.trow .bar{grid-column:1/-1}
+.check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+.check:last-child{border-bottom:0}
+.check .m{flex:0 0 auto;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700}
+.check .m.y{background:var(--good);color:#fff} .check .m.n{background:var(--panel-2);color:var(--ink-2);border:1px solid var(--line)}
+.gauge{display:grid;place-items:center;gap:6px;padding:8px 0}
+.ring{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(var(--accent) calc(var(--p)*1%), var(--panel-2) 0);position:relative}
+.ring::after{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--panel)}
+.ring b{position:relative;z-index:1;font-size:30px;font-weight:800;letter-spacing:-.03em}
+.stick{position:sticky;bottom:0;background:linear-gradient(to top,var(--bg) 68%,transparent);
+  padding:14px 0 10px;margin-top:14px}
+.note{font-size:12.5px;color:var(--ink-2);border:1px dashed var(--line);border-radius:10px;padding:10px 12px}
+a{color:var(--accent)}
+.chipbar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.chip{font-size:13px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel)}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">BC Commercial Licence Study Guide<small>Classes 1–4 · based on ICBC <i>Driving Commercial Vehicles</i></small></div>
+    <button class="btn ghost tiny" id="themeBtn" title="Switch between light and dark">Theme</button>
+    <button class="btn ghost tiny hidden" id="homeBtn">← Classes</button>
+  </header>
+  <main id="app"></main>
+</div>
+
+<script>
+"use strict";
+/* ------------------------------------------------------------------ *
+ * Topic definitions
+ * ------------------------------------------------------------------ */
+const TOPICS = {
+  lic:   "Licensing, classes & endorsements",
+  insp:  "Vehicle inspection & maintenance",
+  ctrl:  "Vehicle control & manoeuvring",
+  space: "Speed, space & following distance",
+  haz:   "Hazard perception & sharing the road",
+  cond:  "Adverse conditions & mountain driving",
+  pro:   "Professional driving & fitness to drive",
+  rules: "Rules of the road, signs & signals",
+  emer:  "Emergencies & required equipment",
+  pax:   "Carrying passengers (taxi, limo, small bus)",
+  bus:   "Buses & school buses",
+  trl:   "Trailers & towing",
+  cargo: "Cargo securement, weights & dimensions",
+  hos:   "Hours of service & records",
+  air:   "Air brakes (fundamentals)"
+};
+
+const CORE = ["lic","insp","ctrl","space","haz","cond","pro","rules","emer"];
+
+const CLASSES = {
+  "4": {
+    name:"Class 4", sub:"Taxi · Limousine · Ride-hail · Ambulance · Small bus",
+    chapters:"Study chapters 1–4 of the ICBC manual",
+    what:"Restricted: passenger vehicles seating up to 10 people including the driver — taxi, limousine, ride-hail, ambulance. Unrestricted: adds buses seating up to 25 including the driver, plus school and special-activity buses. Also covers everything a Class 5 allows.",
+    topics: CORE.concat(["pax"])
+  },
+  "3": {
+    name:"Class 3", sub:"Trucks with more than two axles · Dump trucks",
+    chapters:"Study chapters 1–5 of the ICBC manual",
+    what:"Trucks with more than two axles, including large dump trucks and heavy single vehicles. With the code 20 endorsement you may tow heavy trailers. Does not allow a semi-trailer combination (that is Class 1) or a bus (that is Class 2 or 4).",
+    topics: CORE.concat(["trl","cargo","hos"])
+  },
+  "2": {
+    name:"Class 2", sub:"Buses of any size · School buses",
+    chapters:"Study chapters 1, 2, 3, 4, 6, 7, 8 and 9",
+    what:"Any bus, including school buses and special-activity buses, with any number of passengers. Also covers Class 3, 4 and 5 vehicles. An air brake endorsement (code 15) is required if the bus has air brakes.",
+    topics: CORE.concat(["pax","bus","cargo","hos","air"])
+  },
+  "1": {
+    name:"Class 1", sub:"Semi-trailer combinations · Any motor vehicle",
+    chapters:"Study chapters 1–9 of the ICBC manual",
+    what:"Any motor vehicle or combination of vehicles, including tractor–semitrailers. Covers all other classes except motorcycles. An air brake endorsement (code 15) is required to operate air-braked vehicles.",
+    topics: CORE.concat(["trl","cargo","hos","air"])
+  }
+};
+
+const QUIZ_LEN = 35;      // questions per quiz
+const QUIZ_PASS = 28;     // correct answers needed to pass
+
+/* ------------------------------------------------------------------ *
+ * Flashcards.  t = topic id, f = front, b = back
+ * ------------------------------------------------------------------ */
+const CARDS = [
+/* --- licensing --- */
+{t:"lic",f:"What does a Class 4 <em>restricted</em> licence let you drive?",b:"A passenger vehicle seating up to 10 people including the driver: taxi, limousine, ride-hail vehicle or ambulance. It also covers everything a Class 5 licence allows."},
+{t:"lic",f:"What does a Class 4 <em>unrestricted</em> licence add?",b:"Buses seating up to 25 people including the driver — including school buses and special-activity buses — on top of everything the restricted Class 4 allows."},
+{t:"lic",f:"Which chapters do you study for each class?",b:"Class 1: chapters 1–9\nClass 2: chapters 1, 2, 3, 4, 6, 7, 8, 9\nClass 3: chapters 1–5\nClass 4: chapters 1–4"},
+{t:"lic",f:"Basic requirements to apply for a Class 4",b:"• Be at least 19 years old\n• Hold a valid full Class 5 (or higher) BC licence\n• Pass a medical examination\n• Pass the knowledge test, then the road test\n• A driving record and, for some work, a criminal record check"},
+{t:"lic",f:"What is endorsement code 15?",b:"The air brake endorsement. You need it to drive any vehicle equipped with air brakes, whatever the licence class. It has its own separate manual, written test and practical test."},
+{t:"lic",f:"What is endorsement code 20?",b:"The heavy trailer endorsement — required to tow a trailer with a licensed GVW over 4,600 kg on a Class 3, 4 or 5 licence. Air-braked heavy trailers require a Class 1."},
+{t:"lic",f:"How often do commercial drivers need a medical?",b:"A driver's medical examination report is required with the application, then generally every 5 years up to age 45, every 2 years from 45 to 64, and every year from 65 on."},
+{t:"lic",f:"Passing mark on the commercial knowledge test",b:"80%. On a 35-question test that means 28 correct answers."},
+{t:"lic",f:"Which class do you need to drive a bus with more than 25 passengers?",b:"Class 2. Class 4 unrestricted tops out at 25 occupants including the driver."},
+{t:"lic",f:"You must tell ICBC about these changes",b:"A change of address (within 10 days), a change of name, and any medical condition that could affect your ability to drive safely. Commercial drivers are held to a higher standard for reporting."},
+
+/* --- inspection --- */
+{t:"insp",f:"When must a trip inspection be done?",b:"Before driving the vehicle each day, and it must be completed within the 24 hours before the trip. A trip inspection report is valid for 24 hours."},
+{t:"insp",f:"Minor defect vs major defect",b:"Minor defect: record it on the report and have it repaired — you may still drive.\nMajor defect: the vehicle must be taken out of service and must not be driven until it is repaired."},
+{t:"insp",f:"What happens to the inspection report?",b:"The driver keeps it in the vehicle for the day so it can be produced to police or an inspector, then it goes to the carrier, who keeps it on file as proof the requirement was met and defects were fixed."},
+{t:"insp",f:"Core items on a circle check",b:"Tires and wheels, lights and reflectors, mirrors and glass, wipers and washers, horn, steering, brakes and air system, suspension, exhaust, fuel system, frame and body, coupling devices, cargo securement, and emergency equipment."},
+{t:"insp",f:"Signs of a tire that should not be driven on",b:"Tread below the legal minimum, cord or belt showing, cuts or bulges in the sidewall, a flat or badly under-inflated tire, mismatched tire sizes on the same axle, and any tire touching another tire or part of the vehicle."},
+{t:"insp",f:"How should tire pressure be checked?",b:"With a tire gauge on cold tires. Kicking or thumping a tire tells you almost nothing — a dual can be completely flat and still look normal."},
+{t:"insp",f:"Why check under the vehicle before you leave?",b:"To find fresh fluid leaks — oil, coolant, fuel, or air and hydraulic brake fluid. A puddle under a parked vehicle is one of the earliest warnings of a failure that will strand you later."},
+{t:"insp",f:"What is a post-trip inspection for?",b:"To catch defects that developed during the day while they are still fresh in your mind, so the carrier can repair them overnight and the next driver isn't handed an unsafe vehicle."},
+{t:"insp",f:"Who is responsible for the condition of the vehicle?",b:"Both the carrier and the driver. Once you accept and drive the vehicle you are legally responsible for its condition — 'the company told me to' is not a defence."},
+{t:"insp",f:"What is the CVSE decal you see on some commercial vehicles?",b:"Evidence the vehicle passed a periodic mandatory inspection at a designated inspection facility. It is separate from — and does not replace — the daily trip inspection."},
+
+/* --- control --- */
+{t:"ctrl",f:"Where should your hands be on the wheel?",b:"At about 9 and 3 o'clock, thumbs along the rim rather than hooked through the spokes. A jolt through the steering can break a hooked thumb."},
+{t:"ctrl",f:"Why is smoothness the mark of a professional?",b:"Every abrupt input — steering, braking, accelerating, shifting — transfers weight, upsets the load or the passengers, wears the vehicle, and reduces the traction you have left in reserve."},
+{t:"ctrl",f:"What is off-tracking?",b:"The rear wheels of a long vehicle follow a tighter path than the front wheels through a turn. The longer the wheelbase, the more the rear wheels cut inside the corner."},
+{t:"ctrl",f:"How do you make a right turn in a long vehicle?",b:"Keep the rear of your vehicle close to the curb so a car cannot slip up your right side, swing wide only as much as you need — and swing wide <em>late</em>, after you begin the turn, never approaching the corner in the left lane."},
+{t:"ctrl",f:"The safest rule for backing",b:"Avoid backing whenever you can. When you must: get out and look, check the whole path, use a spotter, back slowly, back toward the driver's side, and get out and look again if anything changes."},
+{t:"ctrl",f:"Why back toward the driver's side?",b:"You can see down that side of the vehicle out of your window and mirror. Backing to the blind side means steering into an area you cannot properly see."},
+{t:"ctrl",f:"How should you use mirrors?",b:"Check them every 5 to 8 seconds and always before and during a turn, lane change or stop. Know where your blind spots are and remember that convex mirrors make objects look smaller and farther away than they are."},
+{t:"ctrl",f:"What does 'stab' or threshold braking mean?",b:"Braking firmly to just short of lock-up and holding it there. With ABS, press hard and hold — let the system pulse; do not pump the pedal."},
+{t:"ctrl",f:"Basic rule for shifting a heavy vehicle",b:"Select the gear <em>before</em> you need it. Change gears before a hill or a corner, not part-way through, so you keep power and control where the vehicle is loaded up."},
+
+/* --- space --- */
+{t:"space",f:"Following distance rule for a large vehicle",b:"Allow one second for every 3 metres of vehicle length at speeds under 60 km/h, and add one more second above 60 km/h. A 20 m vehicle at highway speed needs about 7 seconds."},
+{t:"space",f:"Minimum following distance for a taxi, limo, ambulance or van",b:"At least 2 seconds in good conditions — and considerably more in rain, snow, fog or heavy traffic."},
+{t:"space",f:"How do you measure a following distance in seconds?",b:"Pick a fixed object the vehicle ahead passes, then count the seconds until your front bumper reaches it. Fewer seconds than your target means back off."},
+{t:"space",f:"What makes up total stopping distance?",b:"Perception distance + reaction distance + braking distance. On an air-braked vehicle add brake lag — the time for air pressure to reach the brakes, roughly a third of a second, about 10 m at highway speed."},
+{t:"space",f:"How does weight change stopping distance?",b:"A loaded heavy vehicle needs far more distance than a car, and an empty heavy vehicle can be worse still — less weight on the tires means less traction and a greater chance of locking a wheel or skidding."},
+{t:"space",f:"Space to the sides",b:"Stay out of other drivers' blind spots, avoid driving alongside another vehicle for long, keep clear of the curb and parked cars, and centre yourself in the lane so you have an escape path on at least one side."},
+{t:"space",f:"Space overhead and below",b:"Know your loaded height and check clearances — a load raises it, and a repaved road lowers a bridge's actual clearance. Below, watch for rough railway crossings, steep driveways and drainage dips that can catch a low trailer."},
+{t:"space",f:"How much space do you need to cross or enter traffic?",b:"Much more than a car. Judge on the time you need to get the <em>whole</em> vehicle clear and up to speed, not just the front end — a loaded heavy vehicle can take several times as long."},
+{t:"space",f:"Why increase your following distance behind a motorcycle?",b:"Motorcycles can stop in a much shorter distance than a heavy vehicle and are easily hidden in traffic and blind spots. Give them a full lane and extra following time."},
+
+/* --- hazard --- */
+{t:"haz",f:"What is the difference between a hazard and an emergency?",b:"A hazard is any condition or road user that could become a danger. Seeing hazards early gives you time to act calmly; ignoring them is what turns them into emergencies."},
+{t:"haz",f:"How far ahead should you look?",b:"12 to 15 seconds ahead — roughly a block or two in the city, a quarter mile or more on the highway. Looking only at the vehicle ahead leaves you no time to plan."},
+{t:"haz",f:"Clues that a parked car is about to move",b:"Exhaust from the tailpipe, brake or back-up lights, wheels turned out, a driver in the seat or a head in the mirror, and a door starting to open."},
+{t:"haz",f:"Where do most conflicts with cyclists and pedestrians happen?",b:"At intersections and driveways, especially on a right turn where a cyclist may be alongside you in your blind spot. Shoulder-check and mirror-check before and during every right turn."},
+{t:"haz",f:"How should you handle an aggressive or tailgating driver?",b:"Do not retaliate or brake-check. Slow slightly and increase your own following distance, let them pass, and if they are dangerous, get a description and location and report them once you are safely stopped."},
+{t:"haz",f:"Sharing the road with a large vehicle: the 'No-Zones'",b:"The blind spots directly behind, immediately in front, and along both sides — largest on the right. A driver you cannot see in your mirrors cannot see you either."},
+{t:"haz",f:"What should you do near a stopped emergency or maintenance vehicle with lights flashing?",b:"Slow down and, if there is more than one lane in your direction, move over to leave a lane between you and the stopped vehicle. Reduced speed limits apply when workers are present."},
+{t:"haz",f:"Why are intersections the highest-risk place for a heavy vehicle?",b:"Long stopping distances, off-tracking, big blind spots and other drivers misjudging your speed all come together there. Cover the brake, scan left-centre-right, and be ready to yield even when you have the right of way."},
+
+/* --- conditions --- */
+{t:"cond",f:"Where does ice form first?",b:"On bridges, overpasses and shaded sections, because cold air circulates above and below the deck. The road can be bare and wet either side of a bridge that is glare ice."},
+{t:"cond",f:"What is black ice?",b:"A thin, clear layer of ice that makes the road look merely wet. Warning signs: spray stops coming off the vehicles ahead, your mirrors and antenna ice up, and the steering goes light."},
+{t:"cond",f:"How do you handle hydroplaning?",b:"Ease off the accelerator, do not brake hard, and hold the steering straight until the tires regain contact. Prevent it with reduced speed, good tread and correct pressures."},
+{t:"cond",f:"The rule for descending a long grade",b:"Select your gear <em>before</em> you start down — a heavy vehicle should descend in a gear no higher than the one it would use to climb the same hill. Use engine braking to hold the speed and the service brakes only in short, firm applications."},
+{t:"cond",f:"What is brake fade and how do you avoid it?",b:"Brakes overheat from continuous light application and lose their ability to slow the vehicle. Avoid it by choosing a low gear and using snub braking — firm applications down to a target speed, then release so the drums or discs can cool."},
+{t:"cond",f:"What do you do if you lose braking on a descent?",b:"Do not hesitate. Use the runaway lane or escape ramp immediately — they are built to stop a vehicle at highway speed. Waiting to see if the brakes recover is how people die on mountain grades."},
+{t:"cond",f:"How should you drive in fog?",b:"Slow down, use low beams (high beams reflect back), use fog lights if fitted, increase following distance, and if it becomes too thick, pull completely off the road, turn off your lights and put on hazards."},
+{t:"cond",f:"When are winter tires or chains required in BC?",b:"On most highways outside the Lower Mainland from 1 October to 30 April, signed at the roadside. Commercial vehicles must carry chains on designated routes in winter and install them when the signs require it."},
+{t:"cond",f:"Driving at night: the main risks",b:"Reduced visibility and depth perception, glare, fatigue in the early hours, and impaired drivers. Slow down so you can stop within the distance you can see, and keep your glass and lights clean."},
+
+/* --- professional --- */
+{t:"pro",f:"What does 'professional driver' actually mean on the road?",b:"Courtesy over competition, planning over reacting, and accepting that you are judged by the company name on the door. You give up the right to be right when insisting on it creates risk."},
+{t:"pro",f:"The three biggest fatigue countermeasures",b:"Adequate sleep before the trip, a real break out of the seat, and stopping to sleep when you are tired. Coffee, cold air, loud radio and opening the window are not countermeasures — they just mask the symptoms."},
+{t:"pro",f:"Warning signs that you are too tired to drive",b:"Drifting in the lane, missing exits or signs, repeated yawning, heavy eyelids, wandering thoughts, not remembering the last few kilometres. Any of these means stop now."},
+{t:"pro",f:"Alcohol and drugs for a commercial driver",b:"Commercial drivers are held to a stricter standard, and driving a commercial vehicle with any measurable alcohol can end your career. Prescription and over-the-counter medications matter too — check whether they cause drowsiness."},
+{t:"pro",f:"What counts as distracted driving?",b:"Anything that takes your eyes off the road, hands off the wheel or mind off the task: a hand-held phone, dispatch screens, eating, paperwork, or an argument with a passenger. Hand-held device use carries penalties that hit commercial drivers hardest."},
+{t:"pro",f:"How does emotion affect driving?",b:"Anger, stress and time pressure narrow your attention and shorten your following distance without you noticing. If you are upset, the right move is to stop, not to push on."},
+{t:"pro",f:"Why does trip planning matter?",b:"Knowing your route, clearances, weights, fuel stops, rest stops and weather removes the time pressure that causes bad decisions later. A rushed driver is a hazard-creating driver."},
+{t:"pro",f:"Your responsibility toward vulnerable road users",b:"Pedestrians, cyclists, scooter and mobility-device users have no protection at all in a collision with your vehicle. Yield generously, look twice at every turn, and never assume you have been seen."},
+
+/* --- rules --- */
+{t:"rules",f:"What must you do at a flashing red light?",b:"Treat it as a stop sign: come to a complete stop, yield to traffic and pedestrians, then proceed when safe. A flashing amber means proceed with caution."},
+{t:"rules",f:"Speed limits when passing an emergency or maintenance vehicle with lights flashing",b:"Slow down and move over. Where posted, the reduced limit is typically 70 km/h where the speed limit is 80 km/h or higher, and 40 km/h where it is under 80 km/h."},
+{t:"rules",f:"Rules at a railway crossing for a bus or a vehicle carrying dangerous goods",b:"Stop between 5 and 15 metres from the nearest rail, open the door and window, look both ways and listen, then cross in a gear you will not have to change out of on the tracks."},
+{t:"rules",f:"What does a solid line beside a broken line mean?",b:"You may cross the line only if the broken line is on your side. Solid on your side means no passing."},
+{t:"rules",f:"When must you yield the right of way?",b:"Right of way is something you <em>give</em>, never something you take. Yield to pedestrians, to traffic already in an intersection, to the vehicle on the right at an uncontrolled intersection, and to anyone who takes it whether they should or not."},
+{t:"rules",f:"What is the rule about parking a commercial vehicle on a highway shoulder?",b:"Do not stop on the travelled portion if you can move off it. If you must stop, get as far off as possible, use hazards, and set out warning devices."},
+{t:"rules",f:"Shape and colour cues for signs",b:"Red octagon = stop. Yellow diamond = warning. White rectangle = regulatory. Green = direction/distance. Orange = construction. Blue = motorist services. Fluorescent yellow-green = school, playground and crosswalk."},
+
+/* --- emergencies --- */
+{t:"emer",f:"What emergency equipment must a commercial vehicle carry?",b:"At minimum a fire extinguisher, warning devices such as flares or reflective triangles, and spare fuses. Passenger vehicles above certain capacities also require a first aid kit and spare tire."},
+{t:"emer",f:"When must warning devices be set out?",b:"Within 10 minutes of stopping on or beside a highway. Place them to warn traffic approaching from both directions, farther back on a high-speed road or over a hill or curve."},
+{t:"emer",f:"What do you do if a tire blows out?",b:"Hold the steering firmly and keep straight, stay off the brakes, ease off the accelerator and let the vehicle slow, then brake gently once it is under control and move off the road."},
+{t:"emer",f:"What is the first priority at a collision scene?",b:"Prevent a second collision: stop safely, protect the scene with hazards and warning devices, then call for help and give first aid within your training. Do not move an injured person unless there is immediate danger."},
+{t:"emer",f:"How do you use a fire extinguisher?",b:"P-A-S-S: Pull the pin, Aim at the base of the fire, Squeeze the handle, Sweep side to side. Stay upwind, keep an escape route behind you, and do not fight a fire that is beyond a small extinguisher."},
+{t:"emer",f:"What should you do if your vehicle catches fire?",b:"Pull well off the road away from buildings and other vehicles, shut off the engine, get everyone out and well clear, and call for help. Only tackle a small fire if you can do it safely."},
+{t:"emer",f:"How do you respond to a skid?",b:"Ease off the accelerator, do not brake hard, look where you want to go, and steer there. Once the vehicle straightens, be ready to correct the opposite way so you do not over-steer into a second skid."},
+
+/* --- passengers --- */
+{t:"pax",f:"Where may you take on or let off passengers on a highway?",b:"Only where your vehicle can be seen from at least 85 metres in both directions, and where passengers can get on and off without stepping into a traffic lane."},
+{t:"pax",f:"Fire extinguisher requirement for passenger vehicles",b:"A commercial passenger vehicle with a capacity of more than 10 occupants must carry at least one fire extinguisher meeting CSA standard D250. Vehicles carrying explosives must carry two."},
+{t:"pax",f:"Equipment required in a vehicle carrying more than 12 people",b:"A first aid kit, a spare tire, at least one fire extinguisher, an emergency exit door or windows, and warning devices such as flags and flares."},
+{t:"pax",f:"Interior lighting rule for larger passenger vehicles",b:"A public passenger vehicle seating more than 12 occupants including the driver must have lights that illuminate the aisle behind the driver, kept on between sunset and sunrise."},
+{t:"pax",f:"When may you start moving after picking up passengers?",b:"Only after they are seated or safely braced and the doors are closed. Pulling away while someone is still moving down the aisle is how in-vehicle injuries happen."},
+{t:"pax",f:"Your responsibility for passenger behaviour",b:"You are responsible for the safety and conduct of everyone on board. You may refuse to carry, or remove, a passenger who is behaving dangerously — but do it from a safe stopping place, not while driving."},
+{t:"pax",f:"Securing a wheelchair passenger",b:"Secure the mobility device with a four-point tie-down system to the vehicle, and secure the occupant separately with a lap and shoulder belt. The wheelchair restraint is not an occupant restraint."},
+{t:"pax",f:"Smoking in a commercial passenger vehicle",b:"Prohibited — by the driver and by passengers. It is both a health regulation and a fire risk."},
+{t:"pax",f:"Why is a 2-second following distance the floor, not the target?",b:"Two seconds is the good-conditions minimum for a taxi, limo, ambulance or van. Rain, snow, night, heavy traffic, a full load of passengers or an unfamiliar vehicle all mean adding seconds."},
+{t:"pax",f:"Assisting a passenger with a disability",b:"Ask first how they want to be helped rather than assuming, allow extra time, park where the exit is level and clear, and never leave someone part-way through boarding to attend to something else."},
+{t:"pax",f:"What extra care does a loaded passenger vehicle need?",b:"Higher centre of gravity and shifting weight in corners, longer stopping distance, and occupants who may be standing or unbelted. Brake, steer and accelerate more gently than you would when empty."},
+
+/* --- buses --- */
+{t:"bus",f:"School bus warning light sequence",b:"Activate the alternating amber lights well before the stop to warn traffic, then the alternating red lights with the stop arm once you are stopped and are loading or unloading. Never use the reds as a courtesy signal."},
+{t:"bus",f:"The school bus danger zone",b:"The area within about 3 metres all around the bus where a child cannot be seen from the driver's seat. The most dangerous spot is directly in front, where a child crossing may disappear below the windshield line."},
+{t:"bus",f:"How should students cross after getting off a school bus?",b:"Walk forward at least 3 metres ahead of the bus so you can see them, wait for your signal, and cross only when you have checked traffic in both directions."},
+{t:"bus",f:"Rule about backing a school bus",b:"Avoid it entirely wherever possible, and never back up when students are boarding or leaving. If you absolutely must, use a responsible adult spotter outside the bus."},
+{t:"bus",f:"Railway crossing procedure for a bus",b:"Stop between 5 and 15 metres from the nearest rail, turn off noisy equipment, open the service door and driver's window, look and listen both ways, then cross without changing gears."},
+{t:"bus",f:"Passenger counting and evacuation",b:"Know how many people are on board at all times. Plan for evacuation before you need it: know your exits, and evacuate away from traffic, fire and rail lines."},
+{t:"bus",f:"Standing passengers",b:"Standees must be behind the standee line and clear of the doors and the driver. Never move off with anyone standing in the stairwell or forward of the line."},
+{t:"bus",f:"Bus rollover risk in corners",b:"A bus has a high centre of gravity, made worse by passengers seated high and standing. Take ramps and corners well below the posted advisory speed and brake before the corner, not in it."},
+
+/* --- trailers --- */
+{t:"trl",f:"Which way do you steer when backing a trailer?",b:"Turn the steering wheel toward the direction you want the <em>rear</em> of the trailer to go — that is, opposite to normal. Make small corrections early; large ones jackknife the unit."},
+{t:"trl",f:"What causes a jackknife?",b:"Locking the drive wheels or the trailer wheels, usually from braking too hard, too late, or on a slippery surface — often with an empty or lightly loaded trailer. Recovery: release the brakes to get the wheels rolling and steer out."},
+{t:"trl",f:"What causes trailer sway and what do you do?",b:"Too little tongue weight, a rearward load, high speed, crosswinds or a passing truck. Ease off the accelerator, hold the wheel straight, and let it settle — do not brake hard or steer against it."},
+{t:"trl",f:"Basic weight distribution for a trailer",b:"Heaviest items low and over or slightly ahead of the axles, load balanced side to side, and secured so it cannot move. A rear-heavy trailer is unstable at speed."},
+{t:"trl",f:"Air line colours on a combination vehicle",b:"Blue is the service line (carries the brake application). Red is the emergency or supply line (charges the trailer reservoir and releases the spring brakes). Cross them and the trailer brakes will not work as intended."},
+{t:"trl",f:"The tug test",b:"After coupling, with the trailer brakes applied and the tractor released, pull gently forward against the trailer to confirm the fifth wheel jaws have locked around the kingpin. Then look at the coupling with your eyes and a light."},
+{t:"trl",f:"Before uncoupling, what must you confirm?",b:"The ground is firm and level, the landing gear is down and taking the weight, the trailer brakes are applied and chocks are in place, and the air lines and electrical cord are disconnected and stowed."},
+{t:"trl",f:"Why is off-tracking worse with a trailer?",b:"The longer the effective wheelbase, the further inside the corner the trailer wheels track. You must swing wider and check the trailer's path in your mirror all the way through the turn."},
+
+/* --- cargo --- */
+{t:"cargo",f:"The aggregate working load limit rule",b:"The combined working load limit of the tiedowns securing an article must be at least 50% of the weight of that article. Half the WLL counts for each end section attached to an anchor point."},
+{t:"cargo",f:"Minimum number of tiedowns",b:"One tiedown for an article up to 1.52 m long and up to 500 kg; two for an article up to 1.52 m over 500 kg, or up to 3.04 m long; then one more tiedown for each additional 3.04 m or part of it."},
+{t:"cargo",f:"When must you inspect your cargo en route?",b:"Within the first 80 km after starting, then at least every 240 km, every 3 hours, or whenever you change duty status — whichever comes first."},
+{t:"cargo",f:"Who is responsible for cargo securement?",b:"The driver. Even if someone else loaded and sealed the vehicle, you are responsible for the load being secure, legal in weight, and safely distributed."},
+{t:"cargo",f:"Why does load height and distribution matter so much?",b:"A high or unevenly loaded centre of gravity raises rollover risk in corners and on ramps. Load heavy items low, spread the weight over the axles, and never exceed axle or gross weight limits."},
+{t:"cargo",f:"What is a header board or front-end structure for?",b:"To stop the load from moving forward into the cab under hard braking. It must be strong enough for the load behind it and free of damage."},
+
+/* --- hours of service --- */
+{t:"hos",f:"Daily driving and on-duty limits",b:"No more than 13 hours of driving time and no more than 14 hours of on-duty time in a day, and you must take at least 10 hours off duty, including at least 8 consecutive hours."},
+{t:"hos",f:"Weekly cycle limits",b:"Cycle 1: 70 hours on duty in 7 days. Cycle 2: 120 hours on duty in 14 days. You must take off-duty time before continuing once you reach the limit."},
+{t:"hos",f:"When is a daily log not required?",b:"Generally when you operate within a 160 km radius of your home terminal, return there each day, and the carrier keeps accurate records of your hours. Outside that, a daily log is required."},
+{t:"hos",f:"What goes in a daily log?",b:"Carrier and driver details, date, odometer and distance driven, origin and destination, and each hour of the day allocated to off duty, sleeper berth, driving, or on duty not driving."},
+{t:"hos",f:"Why do hours-of-service rules exist?",b:"Fatigue is a leading cause of serious commercial vehicle collisions. The rules are a legal floor, not a target — if you are tired inside your legal hours, you are still not fit to drive."},
+
+/* --- air brakes --- */
+{t:"air",f:"Do you need a separate endorsement for air brakes?",b:"Yes — code 15. It applies to every licence class and has its own manual, written test and practical test. Driving an air-braked vehicle without it is illegal regardless of your class."},
+{t:"air",f:"Governor cut-in and cut-out pressures",b:"The compressor typically cuts out around 120–135 psi and cuts back in around 80–90 psi. If it does not, the system is defective."},
+{t:"air",f:"When does the low air pressure warning come on?",b:"At or before 60 psi. It is a signal to stop immediately at the first safe place — spring brakes will begin applying on their own as pressure keeps falling."},
+{t:"air",f:"At what pressure do spring brakes apply automatically?",b:"Somewhere between roughly 20 and 45 psi. That is an uncontrolled stop wherever you happen to be, which is why the 60 psi warning must never be ignored."},
+{t:"air",f:"Air loss rate test",b:"With the engine off and pressure built up, brakes released: leakage should not exceed about 2 psi per minute for a single vehicle or 3 psi for a combination. With the brakes applied, about 3 psi and 4 psi per minute."},
+{t:"air",f:"Why is brake lag important?",b:"Air takes time to travel to each brake chamber — about a third of a second — adding roughly 10 m of travel at highway speed on top of your perception, reaction and braking distances."},
+{t:"air",f:"What is brake adjustment and why does it matter?",b:"As linings wear, the pushrod travel grows. Beyond the legal limit the brake cannot generate full force, and out-of-adjustment brakes are a major out-of-service defect — a very common cause of runaway crashes on grades."},
+/* ==MORE_C== */
+];
+
+/* ------------------------------------------------------------------ *
+ * Question bank.  t = topic, q = question, o = options with the CORRECT
+ * answer first (options are shuffled at run time), e = explanation.
+ * ------------------------------------------------------------------ */
+const QUESTIONS = [
+/* --- licensing --- */
+{t:"lic",q:"Which vehicle may you drive with a Class 4 restricted licence?",o:["A taxi carrying up to 10 occupants including the driver","A bus seating 30 passengers","A tractor–semitrailer","A truck with three axles hauling gravel"],e:"Class 4 restricted covers passenger vehicles seating a maximum of 10 people including the driver — taxis, limousines, ride-hail vehicles and ambulances."},
+{t:"lic",q:"What is the maximum seating capacity, including the driver, allowed under a Class 4 unrestricted licence?",o:["25","10","36","No limit"],e:"Class 4 unrestricted allows buses seating up to 25 occupants including the driver. Anything larger requires a Class 2."},
+{t:"lic",q:"To be issued a Class 4 licence you must be at least:",o:["19 years old","16 years old","18 years old","21 years old"],e:"You must be 19 or older and hold a valid full Class 5 or higher BC licence."},
+{t:"lic",q:"Which endorsement is required to drive a vehicle equipped with air brakes?",o:["Code 15","Code 20","Code 07","Code 51"],e:"Code 15 is the air brake endorsement. It is separate from the licence class and has its own written and practical test."},
+{t:"lic",q:"What is the purpose of the code 20 endorsement?",o:["To tow a trailer with a licensed GVW over 4,600 kg","To carry dangerous goods","To drive a school bus","To operate a vehicle with air brakes"],e:"Code 20 is the heavy trailer endorsement, needed to tow trailers over 4,600 kg GVW on a Class 3, 4 or 5 licence."},
+{t:"lic",q:"You want to tow a trailer over 4,600 kg GVW that is equipped with air brakes. What do you need?",o:["A Class 1 licence","A Class 5 with code 15","A Class 3 with code 20","A Class 4 unrestricted"],e:"Codes 15 and 20 cannot be combined to operate an air-braked heavy trailer combination — that requires a Class 1."},
+{t:"lic",q:"What score do you need to pass the commercial knowledge test?",o:["80%","60%","70%","90%"],e:"You need 80%. On a 35-question test that is 28 correct answers."},
+{t:"lic",q:"Which licence class is required to drive a bus carrying 40 passengers?",o:["Class 2","Class 4 unrestricted","Class 3","Class 1"],e:"Class 2 covers buses of any size, including school buses. Class 4 unrestricted stops at 25 occupants."},
+{t:"lic",q:"Before applying for a commercial licence you must hold:",o:["A valid full Class 5 or higher BC driver's licence","A learner's licence","Any out-of-province licence","No prior licence is required"],e:"A full (non-novice) Class 5 or higher BC licence is the prerequisite for all commercial classes."},
+{t:"lic",q:"How long is a Class 4 driver normally required to submit a medical examination report once past age 65?",o:["Every year","Every 2 years","Every 5 years","Only when requested"],e:"Reporting intervals tighten with age: roughly every 5 years to 45, every 2 years from 45 to 64, and annually from 65."},
+{t:"lic",q:"Which class allows you to drive a truck with more than two axles but not a semi-trailer combination?",o:["Class 3","Class 1","Class 2","Class 4"],e:"Class 3 covers trucks with more than two axles, such as large dump trucks. A tractor–semitrailer requires Class 1."},
+{t:"lic",q:"A Class 1 licence allows you to drive:",o:["Any motor vehicle or combination of vehicles except a motorcycle","Only tractor–semitrailer combinations","Any vehicle including a motorcycle","Trucks but not buses"],e:"Class 1 is the broadest class, covering all other classes except motorcycles (Class 6)."},
+{t:"lic",q:"If your medical condition changes in a way that could affect your driving, you must:",o:["Report it — commercial drivers are held to a higher medical standard","Wait until your next scheduled medical","Do nothing unless your doctor reports it","Report it only if you have a collision"],e:"You must report a change in medical fitness. Driving a commercial vehicle carries higher medical standards than a Class 5."},
+{t:"lic",q:"How soon must you notify of a change of address?",o:["Within 10 days","Within 30 days","Within 90 days","At licence renewal"],e:"A change of address must be reported within 10 days."},
+
+/* --- inspection --- */
+{t:"insp",q:"How long is a trip inspection report valid?",o:["24 hours","12 hours","48 hours","7 days"],e:"A trip inspection is valid for 24 hours from the time it was recorded, and must be done before the vehicle is driven that day."},
+{t:"insp",q:"You find a major defect during your pre-trip inspection. What must you do?",o:["Take the vehicle out of service until it is repaired","Note it and finish the day's work","Drive slowly and report it at the end of the shift","Have a passenger sign a waiver"],e:"Major defects mean the vehicle must not be driven until repaired. Minor defects are recorded for repair but do not prohibit driving."},
+{t:"insp",q:"Where must the completed trip inspection report be kept during the day?",o:["In the vehicle, available to police or an inspector","At the carrier's office","Mailed to ICBC","In the driver's home file"],e:"The driver carries the report so it can be produced on demand, then turns it in to the carrier who keeps it on file."},
+{t:"insp",q:"The most reliable way to check tire inflation is to:",o:["Use a tire pressure gauge on cold tires","Kick the tire","Hit the tire with a bar and listen","Look at how the tire bulges"],e:"Only a gauge gives a real reading. A dual tire can be flat and still look and sound close to normal."},
+{t:"insp",q:"During your circle check you find a fresh puddle of oil under the engine. You should:",o:["Find the source and have it repaired before driving","Top up the oil and go","Ignore it if the level is fine","Note it for next week's service"],e:"A fresh leak is an early warning of a failure. Find the source and have it fixed rather than chasing the level."},
+{t:"insp",q:"Who is legally responsible for the safe condition of a commercial vehicle on the road?",o:["Both the carrier and the driver","Only the carrier","Only the mechanic","Only the driver's supervisor"],e:"The carrier must maintain the vehicle, but once you accept and drive it you share legal responsibility for its condition."},
+{t:"insp",q:"A post-trip inspection is valuable mainly because it:",o:["Catches defects while they are fresh so they can be repaired before the next trip","Replaces the pre-trip inspection","Is required only for buses","Saves fuel"],e:"Reporting defects at the end of your shift gives the carrier time to repair the vehicle overnight."},
+{t:"insp",q:"Which of these is checked as part of the emergency equipment on a commercial vehicle?",o:["Fire extinguisher, warning devices and spare fuses","Spare wiper blades","A tow rope","A second set of keys"],e:"Emergency equipment typically includes a fire extinguisher, warning devices such as flares or reflective triangles, and spare fuses."},
+{t:"insp",q:"A cracked windshield in the area swept by the wipers directly in the driver's view is:",o:["A defect that must be repaired","Acceptable if it does not spread","Only a problem at night","Acceptable if taped"],e:"Damage that obstructs the driver's field of view is a defect. Glass and mirrors are inspection items for a reason."},
+{t:"insp",q:"When checking wheels and rims you are looking for:",o:["Missing or loose nuts, cracks, rust streaks and bent rims","Only the paint condition","Only the tread pattern","Only the valve caps"],e:"Rust streaks running from a wheel nut are a classic sign it has been working loose."},
+{t:"insp",q:"Before moving off after coupling or after any stop where the vehicle was left, you should:",o:["Do a walk-around to confirm nothing has changed","Trust your earlier inspection","Only check the mirrors","Only check the load if it is raining"],e:"Anything can change while the vehicle is out of your sight — a load shifts, a line is knocked loose, someone leans a ladder against it."},
+{t:"insp",q:"Which item would make a vehicle unsafe to drive immediately?",o:["Brakes that are out of adjustment beyond the legal limit","A burned-out interior dome light","A dirty exterior","A missing mud flap bolt"],e:"Brakes out of adjustment are a major, out-of-service defect. Cosmetic issues are not."},
+{t:"insp",q:"Checking the steering during a pre-trip means looking for:",o:["Excessive free play, loose or missing components and leaks","Only the horn","Only the steering wheel cover","Nothing — steering cannot be checked while parked"],e:"Excessive free play in the steering wheel and loose or damaged linkage components are checkable while stationary."},
+{t:"insp",q:"Why must you check mirrors as part of every pre-trip?",o:["They must be clean, secure and adjusted for the driver and the load","Only for appearance","Only on buses","Only before a road test"],e:"Mirrors are your only view of most of the vehicle. They must be clean, undamaged, tight and correctly aimed for you."},
+{t:"insp",q:"The daily inspection must be completed:",o:["Before the vehicle is driven that day","At the end of the trip only","Once a week","Only when the carrier asks"],e:"The trip inspection is done before driving, and the report remains valid for 24 hours."},
+{t:"insp",q:"If a defect is found that is not on the inspection schedule, you should:",o:["Record it and report it to the carrier anyway","Ignore it because it is not listed","Fix it yourself regardless of qualification","Wait for the annual inspection"],e:"The schedule is a minimum. Anything you find that affects safe operation gets recorded and reported."},
+
+/* --- control --- */
+{t:"ctrl",q:"When making a right turn in a long vehicle you should:",o:["Keep the rear close to the curb and swing wide only as you complete the turn","Swing wide to the left before turning right","Approach the corner in the left lane","Signal only after starting the turn"],e:"Swinging wide on approach invites a driver to slip up your right side. Stay close to the curb and let the rear off-track through the corner."},
+{t:"ctrl",q:"Off-tracking means that in a turn:",o:["The rear wheels follow a tighter path than the front wheels","The rear wheels follow a wider path than the front wheels","The vehicle slides sideways","The trailer brakes lock"],e:"The longer the wheelbase, the more the rear wheels cut inside the path of the front wheels."},
+{t:"ctrl",q:"The safest general rule about backing a large vehicle is:",o:["Avoid backing whenever possible, and back toward the driver's side when you must","Back quickly to reduce exposure","Always back toward the passenger side","Rely on your mirrors alone"],e:"Plan your approach so you can pull through. When backing is unavoidable, back to the driver's side where you can see, use a spotter, and get out and look."},
+{t:"ctrl",q:"Before backing you should always:",o:["Get out and walk the full path you intend to travel","Sound the horn and go","Ask a passenger to watch the mirrors","Turn on the interior lights"],e:"Get Out And Look. Children, posts, low overhangs and soft ground do not appear in mirrors."},
+{t:"ctrl",q:"How should your hands be placed on the steering wheel?",o:["About 9 and 3 o'clock with thumbs along the rim","At 12 o'clock with one hand","Hooked through the spokes for grip","Wherever is comfortable"],e:"Thumbs hooked through the spokes can be broken by a jolt transmitted through the steering."},
+{t:"ctrl",q:"On a vehicle with ABS, the correct emergency braking technique is to:",o:["Press hard and hold, and steer around the hazard","Pump the pedal rapidly","Brake gently to avoid activating the system","Apply the parking brake"],e:"ABS lets you brake hard and steer at the same time. Pumping defeats the system."},
+{t:"ctrl",q:"You should check your mirrors approximately:",o:["Every 5 to 8 seconds and before every turn, stop or lane change","Once a minute","Only when changing lanes","Only in city traffic"],e:"Frequent mirror checks build a running picture of what is beside and behind you."},
+{t:"ctrl",q:"Convex mirrors are useful because they show a wider view, but they:",o:["Make objects look smaller and farther away than they really are","Make objects look closer than they are","Show the same image as a flat mirror","Eliminate all blind spots"],e:"Never judge a gap on a convex mirror alone — a vehicle is closer than it appears."},
+{t:"ctrl",q:"When should you select the gear you need for a hill or corner?",o:["Before you reach it","Halfway through it","After you feel the engine lug","Only if the vehicle is loaded"],e:"Shifting part-way through a hill or corner costs you power and control exactly where you need them."},
+{t:"ctrl",q:"A spotter helping you back up should:",o:["Stay in view of your mirror and use agreed hand signals","Stand directly behind the vehicle","Walk beside the front bumper","Shout instructions from inside the vehicle"],e:"If you lose sight of your spotter, stop immediately. Agree on signals before you start, especially the signal for STOP."},
+{t:"ctrl",q:"Riding the clutch or coasting in neutral down a hill is dangerous because:",o:["You lose engine braking and the ability to accelerate out of trouble","It saves too much fuel","It overheats the transmission oil only","It is only a problem in the rain"],e:"Coasting out of gear removes engine braking and control, and it is prohibited for commercial drivers."},
+{t:"ctrl",q:"Smooth, gradual control inputs matter most because they:",o:["Preserve traction and keep the load and passengers stable","Look more professional to passengers only","Reduce tire noise","Are required only on a road test"],e:"Abrupt inputs shift weight, upset the load, and use up the traction you may need for an emergency."},
+
+/* --- space --- */
+{t:"space",q:"At speeds under 60 km/h, how much following distance should a large vehicle allow?",o:["One second for every 3 metres of vehicle length","One second regardless of length","Two seconds regardless of length","Half a second per metre"],e:"Under 60 km/h allow one second per 3 m of vehicle length, then add one more second above 60 km/h."},
+{t:"space",q:"A 20-metre vehicle travelling at 90 km/h should allow roughly how many seconds of following distance?",o:["7 seconds","3 seconds","4 seconds","10 seconds"],e:"20 m ÷ 3 m ≈ 7 seconds; the rule gives about 6 plus one more second for speeds above 60 km/h."},
+{t:"space",q:"The minimum following distance recommended when driving a taxi, limousine, ambulance or van in good conditions is:",o:["2 seconds","1 second","4 seconds","6 seconds"],e:"Two seconds is the minimum in good conditions — increase it substantially in rain, snow, fog or heavy traffic."},
+{t:"space",q:"Total stopping distance is made up of:",o:["Perception distance, reaction distance and braking distance","Braking distance only","Reaction distance only","Perception distance and vehicle length"],e:"On air-braked vehicles you must add brake lag to those three components."},
+{t:"space",q:"Air brake lag adds roughly how much extra distance at highway speed?",o:["About 10 metres","About 1 metre","About 50 metres","None — lag affects only hydraulic brakes"],e:"Air takes about a third of a second to travel through the system and apply the brakes — roughly 10 m of extra travel at highway speed."},
+{t:"space",q:"An empty heavy vehicle compared with a loaded one:",o:["Can take longer to stop because there is less weight pressing the tires down","Always stops in a much shorter distance","Handles identically","Cannot skid"],e:"Less weight on the tires means less traction and a greater tendency to lock up and skid, particularly on a wet road."},
+{t:"space",q:"You are being tailgated by a car. The safest response is to:",o:["Increase the space in front of you and let them pass when it is safe","Brake sharply to warn them","Speed up to open a gap behind","Turn on your hazard lights and stop"],e:"Extra room in front gives you a gentler stop, so the tailgater has more time to react. Never brake-check."},
+{t:"space",q:"When judging whether you can pull out into traffic in a heavy vehicle, you must allow time for:",o:["The entire vehicle to clear and reach traffic speed","Just the front bumper to clear","Only half the vehicle length","The same gap a car would use"],e:"A loaded heavy vehicle can take several times longer than a car to clear an intersection and get up to speed."},
+{t:"space",q:"To avoid overhead clearance problems you should:",o:["Know your loaded height and watch posted clearances","Assume posted clearances are always accurate","Rely on the height of the vehicle ahead","Only worry when carrying a load"],e:"Repaving and snowpack reduce actual clearance below the posted figure, and a load changes your height."},
+{t:"space",q:"Driving alongside another vehicle for an extended period is a poor idea because:",o:["You may be in its blind spot and you have no escape path to that side","It uses more fuel","It is illegal in all cases","It confuses your mirrors"],e:"Space management means keeping an escape route open on at least one side."},
+{t:"space",q:"How do you measure your following distance in seconds?",o:["Count the seconds from when the vehicle ahead passes a fixed object until you reach it","Estimate the number of car lengths","Use your odometer","Count the lane markings you can see"],e:"Pick a sign or pole, count 'one thousand and one, one thousand and two…' until your bumper reaches it."},
+{t:"space",q:"In heavy rain your following distance should be:",o:["Substantially increased beyond the good-weather minimum","The same as in dry conditions","Reduced so you stay in the leader's spray","Reduced to keep traffic flowing"],e:"Wet roads lengthen braking distance and reduce visibility; add seconds, not subtract them."},
+{t:"space",q:"Keeping space in front of a heavy vehicle matters most because:",o:["It is the space you need to stop, and it is the hardest to get back once lost","It improves fuel economy only","It keeps your mirrors clean","It reduces off-tracking"],e:"You control the space ahead of you. Once a driver cuts into it you must ease back and rebuild it."},
+{t:"space",q:"When another driver cuts into your following distance, you should:",o:["Ease off the accelerator and rebuild the gap","Flash your lights and hold your position","Move closer to discourage them","Sound your horn continuously"],e:"Do not fight for the space. Drop back gently and re-establish the cushion."},
+
+/* --- hazard --- */
+{t:"haz",q:"How far ahead should a commercial driver be looking?",o:["12 to 15 seconds ahead","2 to 3 seconds ahead","To the vehicle directly ahead","As far as the headlights reach only"],e:"Looking 12–15 seconds ahead gives you time to see a developing problem and respond smoothly rather than react."},
+{t:"haz",q:"Which of these suggests a parked car is about to pull out?",o:["Exhaust from the tailpipe and front wheels turned outward","A clean windshield","An open trunk","Frost on the rear window"],e:"Exhaust, brake or back-up lights, turned wheels and a driver in the seat are all clues to look for."},
+{t:"haz",q:"The largest blind spot around a large commercial vehicle is generally:",o:["Along the right side","Directly in front","Directly behind","Along the left side"],e:"The right side has the biggest No-Zone, which is why the right turn is such a high-risk manoeuvre."},
+{t:"haz",q:"Approaching an intersection on a green light that has been green a long time, you should:",o:["Cover the brake and be ready for it to change","Speed up to clear it","Maintain speed and assume it will stay green","Change lanes"],e:"A 'stale' green is likely to change. In a heavy vehicle you need to have decided early whether you can stop."},
+{t:"haz",q:"You are approaching a stopped police car with its lights flashing on a two-lane-each-way highway. You must:",o:["Slow down and move over to the far lane if it is safe","Maintain your speed","Stop completely","Sound your horn as you pass"],e:"Slow down and move over. Reduced speed limits apply when passing stopped emergency, enforcement or maintenance vehicles."},
+{t:"haz",q:"When turning right at an intersection, the greatest risk to a cyclist is that:",o:["They are in your right-side blind spot and get caught as the rear wheels off-track","They will pass you on the left","They will be too slow","They cannot hear the engine"],e:"Mirror-check and shoulder-check before and during the turn, and keep the rear close to the curb."},
+{t:"haz",q:"Children near the roadway are especially unpredictable because they:",o:["May run into the road without looking and are hidden by small obstacles","Always look both ways","Move slowly","Are easy to see"],e:"Slow down and cover the brake around schools, playgrounds, parked cars and residential streets."},
+{t:"haz",q:"A vehicle ahead is drifting within its lane and its speed keeps changing. You should suspect:",o:["A distracted, impaired or drowsy driver and increase your space","A mechanical problem only","That they want you to pass","Nothing unusual"],e:"Give an erratic driver a very wide margin and do not stay beside them."},
+{t:"haz",q:"When you see brake lights several vehicles ahead you should:",o:["Begin easing off and covering the brake immediately","Wait until the vehicle directly ahead brakes","Change lanes at once","Sound your horn"],e:"Reading traffic several vehicles ahead is the main advantage of your higher seating position — use it."},
+{t:"haz",q:"An oncoming vehicle at night is not dimming its high beams. You should:",o:["Look toward the right edge of your lane and slow down","Stare at the oncoming headlights","Flash your own high beams repeatedly","Close one eye and maintain speed"],e:"Watching the right edge line keeps you positioned without being blinded."},
+{t:"haz",q:"Which situation calls for the most caution from a heavy-vehicle driver?",o:["A traffic conflict developing at an intersection","Open highway in clear weather","A long straight rural road","A wide, empty parking lot"],e:"Intersections combine long stopping distances, off-tracking, blind spots and other road users misjudging your speed."},
+{t:"haz",q:"The best way to deal with an aggressive driver is to:",o:["Avoid eye contact, let them go, and report dangerous behaviour once safely stopped","Match their speed to show you will not be pushed","Block them from passing","Gesture to correct them"],e:"Escalation is the risk. Professional drivers do not compete for position."},
+
+/* --- conditions --- */
+{t:"cond",q:"On a cold day, ice is most likely to form first on:",o:["Bridges and overpasses","Long straight sections in full sun","Uphill grades","Gravel shoulders"],e:"Cold air circulates above and below a bridge deck, so it freezes before the surrounding road."},
+{t:"cond",q:"Which of these is a warning sign of black ice?",o:["Spray stops coming off the vehicles ahead","Louder tire noise","The road looks white","Increased steering effort"],e:"When the road is wet, vehicles throw spray. If the spray stops but the road still looks wet, the water has frozen."},
+{t:"cond",q:"Before starting down a long, steep grade you should:",o:["Select a low gear before you begin the descent","Select a gear part-way down once you feel the speed build","Stay in the highest gear to save fuel","Shift to neutral to coast"],e:"You cannot reliably downshift once the speed is up. Choose the gear before you crest the hill — no higher than the gear you would climb it in."},
+{t:"cond",q:"Brake fade on a long descent is caused by:",o:["Overheating from continuous brake application","Braking too infrequently","Cold brake drums","Low tire pressure"],e:"Continuous light pressure builds heat with no chance to cool. Use engine braking plus firm, intermittent snub applications."},
+{t:"cond",q:"You are descending a grade and realise you cannot control your speed. You should:",o:["Use the runaway lane immediately","Keep braking harder and hope they recover","Shut off the engine","Pull onto the shoulder and stop"],e:"Escape ramps are built to stop a loaded vehicle at highway speed. Hesitating uses up the only option you have left."},
+{t:"cond",q:"If you begin to hydroplane you should:",o:["Ease off the accelerator and hold the steering straight","Brake hard immediately","Steer sharply toward the shoulder","Accelerate to regain traction"],e:"The tires are riding on water. Reduce speed gently and let them regain contact before doing anything else."},
+{t:"cond",q:"Correct headlight use in thick fog is:",o:["Low beams","High beams","Hazard lights only","Parking lights"],e:"High beams reflect off the fog and reduce your vision further. Low beams and fog lamps throw light under the fog."},
+{t:"cond",q:"In BC, winter tire or chain requirements apply on most highways outside the Lower Mainland from:",o:["1 October to 30 April","1 December to 1 March","Year round","1 November to 31 January"],e:"Signed routes require winter tires or chains from October 1 through April 30."},
+{t:"cond",q:"Driving at night, you should adjust your speed so that:",o:["You can stop within the distance you can see to be clear","You match the traffic around you","You keep the same speed as daytime","You can reach your destination on schedule"],e:"Overdriving your headlights means you cannot stop within the illuminated distance."},
+{t:"cond",q:"The correct response when you begin to skid is to:",o:["Ease off the accelerator, look where you want to go and steer there","Brake hard and hold","Steer sharply the opposite way","Apply the parking brake"],e:"Look and steer where you want the vehicle to go, then be ready to correct as it straightens so you do not induce a second skid."},
+{t:"cond",q:"Strong crosswinds are most dangerous when you:",o:["Emerge from a cut, tunnel or behind a truck into open ground","Are travelling slowly in town","Are fully loaded on a straight road","Are descending a grade"],e:"The sudden change from sheltered to exposed is where a high-sided vehicle gets pushed hardest."},
+{t:"cond",q:"Snub braking on a descent means:",o:["Braking firmly to a target speed, then releasing so the brakes cool","Holding light pressure continuously","Pumping the brake rapidly","Using only the parking brake"],e:"Firm-and-release lets heat dissipate between applications; steady light pressure cooks the brakes."},
+
+/* --- professional --- */
+{t:"pro",q:"The only real cure for driver fatigue is:",o:["Sleep","Coffee","Fresh air and loud music","A meal break"],e:"Stimulants mask the symptoms for a short time; only sleep restores alertness."},
+{t:"pro",q:"Which is a reliable warning sign that you are too fatigued to continue?",o:["You cannot remember the last few kilometres you drove","You feel slightly hungry","The radio seems too quiet","Traffic is heavier than usual"],e:"Micro-sleeps and memory gaps mean you have already been partially asleep at the wheel."},
+{t:"pro",q:"A commercial driver taking a prescribed medication should:",o:["Check with the prescriber or pharmacist whether it affects driving","Assume prescriptions are always safe","Take a lower dose and drive anyway","Only worry about over-the-counter drugs"],e:"Many prescription and over-the-counter medicines cause drowsiness or slowed reaction and can make you legally impaired."},
+{t:"pro",q:"Distracted driving includes:",o:["Anything that takes your eyes, hands or mind away from driving","Only texting","Only hand-held phone calls","Only using a screen"],e:"Eating, paperwork, dispatch screens and heated conversations all qualify."},
+{t:"pro",q:"You are angry after an argument before your shift. The professional response is to:",o:["Take time to settle before driving","Drive carefully and work it out on the road","Drive faster to make up time","Ignore it — emotions do not affect driving"],e:"Anger narrows attention and shortens following distance without you noticing."},
+{t:"pro",q:"The main value of trip planning for a commercial driver is that it:",o:["Removes the time pressure that leads to poor decisions","Guarantees a faster trip","Reduces fuel taxes","Is required before every trip by law"],e:"Route, clearances, weights, fuel and rest planned in advance means fewer rushed judgement calls later."},
+{t:"pro",q:"Another driver cuts you off dangerously. You should:",o:["Back off, let it go, and report dangerous driving once safely stopped","Sound your horn and stay close behind them","Pass and cut back in to make the point","Flash your high beams repeatedly"],e:"Retaliation escalates a moment of bad driving into a collision. You are also driving a marked vehicle."},
+{t:"pro",q:"As a commercial driver, your responsibility toward pedestrians and cyclists is:",o:["Greater than a car driver's, because your vehicle offers them no survivable outcome","The same as any driver's","Limited to marked crosswalks","Limited to school zones"],e:"Vulnerable road users have no protection. Yield generously and never assume you have been seen."},
+{t:"pro",q:"Which behaviour best describes a professional driver?",o:["Yielding the right of way even when it is legally yours, to avoid a conflict","Insisting on right of way to keep traffic predictable","Driving at the maximum legal speed at all times","Keeping up with the flow no matter the conditions"],e:"Right of way is given, not taken. A collision you were legally entitled to avoid is still a collision."},
+{t:"pro",q:"Drinking alcohol and driving a commercial vehicle:",o:["Is held to a stricter standard than for a Class 5 driver and can end your career","Follows the same rules as any driver","Is acceptable below the legal limit while on duty","Only matters for passenger-carrying vehicles"],e:"Commercial drivers face stricter thresholds and far more serious licensing consequences."},
+{t:"pro",q:"The best schedule defence against fatigue is:",o:["Getting adequate sleep before you start the trip","Napping at the wheel during loading","Driving through the night to avoid traffic","Taking short breaks without leaving the seat"],e:"Fatigue is prevented before the trip, not managed during it."},
+{t:"pro",q:"Your employer pressures you to complete a trip that would exceed your hours of service. You should:",o:["Refuse — the driver is responsible for complying with the rules","Comply because the carrier is responsible","Comply and note it in the log","Split the difference and drive part of it"],e:"Both carrier and driver commit an offence, and you are the one behind the wheel."},
+{t:"pro",q:"Wearing a seatbelt in a commercial vehicle is:",o:["Required, and it keeps you behind the wheel and in control during a collision","Optional for professional drivers","Only required on the highway","Only required for passengers"],e:"Being thrown from the driving position removes any chance of controlling the vehicle."},
+{t:"pro",q:"Good customer service in a passenger-carrying role means:",o:["Being courteous and helpful without ever letting it compromise safe driving","Doing whatever the passenger asks","Driving faster when a passenger is late","Handling paperwork while moving"],e:"Service never overrides the driving task; a passenger's schedule is not worth a collision."},
+
+/* --- rules --- */
+{t:"rules",q:"A flashing red traffic light means:",o:["Stop completely, yield, then proceed when safe","Proceed with caution without stopping","The signal is out of service — ignore it","Stop and wait for a green"],e:"Treat a flashing red exactly as a stop sign. A flashing amber means proceed with caution."},
+{t:"rules",q:"Passing a stopped emergency vehicle with lights flashing where the speed limit is 90 km/h, you must slow to:",o:["70 km/h","50 km/h","80 km/h","30 km/h"],e:"Slow to 70 km/h where the limit is 80 km/h or over, and to 40 km/h where it is under 80 km/h, and move over if you can."},
+{t:"rules",q:"At an uncontrolled intersection where two vehicles arrive at the same time, you must yield to:",o:["The vehicle on your right","The vehicle on your left","The larger vehicle","The vehicle going straight through"],e:"With no signs or signals and simultaneous arrival, the vehicle on the right has the right of way."},
+{t:"rules",q:"A solid yellow line on your side of the centre line means:",o:["You must not cross it to pass","You may pass when clear","It marks the edge of the road","Passing is allowed only at night"],e:"Solid on your side means no passing. If the broken line is on your side, you may pass when safe."},
+{t:"rules",q:"A yellow diamond-shaped sign is:",o:["A warning sign","A regulatory sign","A construction sign","A destination sign"],e:"Yellow diamonds warn of a condition ahead. Orange is construction, white rectangles are regulatory."},
+{t:"rules",q:"You are approaching a crosswalk where a pedestrian has stepped off the curb. You must:",o:["Yield and stop if necessary, and not pass another vehicle stopped at the crosswalk","Sound your horn and proceed","Proceed if they have not reached your lane","Stop only if it is a marked crosswalk"],e:"Never pass a vehicle stopped at a crosswalk — it may be hiding a pedestrian from you."},
+{t:"rules",q:"Fluorescent yellow-green signs indicate:",o:["School, playground or crosswalk areas","Construction zones","Motorist services","Truck routes"],e:"The distinctive yellow-green background is reserved for pedestrian, school and playground warnings."},
+{t:"rules",q:"When you must stop your commercial vehicle on the shoulder of a highway you should:",o:["Get as far off the travelled portion as possible, use hazards and set out warning devices","Stop in the right lane with hazards on","Stop on the shoulder without warning devices if it is daytime","Stop anywhere and leave the engine running"],e:"Warning devices must be out within 10 minutes, placed to warn traffic from both directions."},
+{t:"rules",q:"On a multi-lane highway, a slower heavy vehicle should normally travel in:",o:["The right-hand lane, except when passing or turning left","The centre lane at all times","The left lane to avoid merging traffic","Whichever lane has the smoothest surface"],e:"Keep right except to pass; it also keeps you clear of merging traffic conflicts."},
+{t:"rules",q:"You may not park a commercial vehicle:",o:["Within an intersection, on a crosswalk, or where it blocks a fire hydrant","On any residential street","On a designated truck route","At any curb painted white"],e:"Standard parking prohibitions apply, and a large vehicle blocking sightlines is a greater hazard than a car."},
+{t:"rules",q:"A green light means:",o:["Proceed when the intersection is clear and it is safe to do so","Proceed immediately regardless of the intersection","You have absolute right of way","Speed up to clear the intersection"],e:"A green light is permission to go if the way is clear, not a guarantee that it is."},
+{t:"rules",q:"When an emergency vehicle approaches with siren and lights, you must:",o:["Pull to the right and stop clear of the intersection until it passes","Stop immediately wherever you are","Speed up to clear the road ahead","Continue at the same speed"],e:"Pull as far right as safely possible and stop, but do not stop inside an intersection."},
+{t:"rules",q:"Speed limits are:",o:["A maximum for ideal conditions, not a target for all conditions","Always safe to drive at","Advisory only outside cities","Different for commercial vehicles on all roads"],e:"You can be charged with driving too fast for conditions even at or below the posted limit."},
+{t:"rules",q:"A white rectangular sign with black lettering is:",o:["A regulatory sign you must obey","A warning of a hazard ahead","A guide to services","An advisory suggestion"],e:"White rectangles carry regulations — speed limits, turn restrictions, lane use."},
+
+/* --- emergencies --- */
+{t:"emer",q:"How soon after stopping on a highway must warning devices be placed?",o:["Within 10 minutes","Within 30 minutes","Within 1 hour","Only if you will be there overnight"],e:"Ten minutes, placed to warn traffic approaching from both directions — farther back over a hill or around a curve."},
+{t:"emer",q:"If a front tire blows out you should:",o:["Hold the steering firmly, stay off the brakes and let the vehicle slow","Brake hard immediately","Steer sharply for the shoulder","Accelerate to regain stability"],e:"Hard braking with a blown front tire can pull the vehicle out of your control. Steer straight, ease off, then brake gently once stable."},
+{t:"emer",q:"The correct order for using a fire extinguisher is:",o:["Pull, Aim, Squeeze, Sweep","Aim, Pull, Sweep, Squeeze","Squeeze, Pull, Aim, Sweep","Sweep, Aim, Pull, Squeeze"],e:"Pull the pin, aim at the base of the flames, squeeze the handle, sweep side to side — and always keep an escape route behind you."},
+{t:"emer",q:"Arriving first at a collision scene, your first priority is to:",o:["Protect the scene so a second collision does not occur","Move the injured to the roadside","Take photographs for insurance","Move the vehicles off the road"],e:"Stop safely, use hazards and warning devices, then call for help and give first aid within your training."},
+{t:"emer",q:"An injured person should be moved:",o:["Only if leaving them creates an immediate danger such as fire","Always, to get them off the road","Never, under any circumstances","Only by the driver"],e:"Moving someone with a possible spinal injury can cause permanent harm; the exception is immediate danger."},
+{t:"emer",q:"If your vehicle catches fire you should:",o:["Pull well clear of buildings and traffic, shut off the engine and get everyone out","Drive to the nearest fire hall","Keep driving so the wind puts it out","Open the hood immediately to look"],e:"Opening the hood feeds the fire oxygen. Get clear, get everyone out, call for help, and only tackle a small fire if it is safe."},
+{t:"emer",q:"Which equipment must a commercial vehicle carry as a minimum?",o:["A fire extinguisher, warning devices and spare fuses","A tow strap and jack","A second spare tire","A first aid kit only"],e:"Larger passenger vehicles have additional requirements such as a first aid kit and spare tire."},
+{t:"emer",q:"If your brakes fail on a level road, your options include:",o:["Downshifting, using the parking brake gradually, and rubbing against a barrier as a last resort","Turning off the ignition immediately","Steering into oncoming traffic","Applying the parking brake fully at once"],e:"Full parking brake application at speed can lock wheels and cause a skid or jackknife — apply it progressively."},
+{t:"emer",q:"Your headlights fail at night on a highway. You should:",o:["Use hazard lights, slow down and get off the road at the first safe place","Continue using the vehicle ahead's lights","Use high beams only","Stop immediately in the lane"],e:"Get off the travelled portion and set out warning devices; do not navigate by someone else's tail lights."},
+{t:"emer",q:"A vehicle is coming straight at you in your lane. Your best escape route is usually:",o:["To the right","To the left","Straight ahead, braking hard","Onto the centre line"],e:"Going right keeps you out of the path of a driver who wakes up and corrects back into their own lane."},
+{t:"emer",q:"If your accelerator sticks, you should:",o:["Shift to neutral, brake, and steer off the road","Turn off the ignition immediately at speed","Pump the accelerator and keep driving","Apply the parking brake at full speed"],e:"Neutral removes engine power while keeping your steering and brakes working."},
+{t:"emer",q:"After any collision, you must:",o:["Stop, render assistance, and report it as required","Leave if the damage looks minor","Exchange information only if the police attend","Continue if no one appears injured"],e:"Failing to stop and provide information is a serious offence, and commercial collisions carry reporting obligations."},
+
+/* --- passengers --- */
+{t:"pax",q:"To take on or let off passengers on a highway, your vehicle must be visible from at least:",o:["85 metres in front and behind","30 metres in front and behind","150 metres in front and behind","50 metres in front only"],e:"Approaching drivers need a clear 85 m view of your stopped vehicle in both directions."},
+{t:"pax",q:"A commercial passenger vehicle with a capacity of more than 10 occupants must carry:",o:["At least one fire extinguisher meeting CSA standard D250","Two first aid kits","A stretcher","Nothing additional"],e:"More than 10 occupants triggers the fire extinguisher requirement; vehicles carrying explosives must carry two."},
+{t:"pax",q:"A passenger vehicle with a capacity of more than 12 people must carry:",o:["A first aid kit, spare tire, fire extinguisher, emergency exits and warning devices","A fire extinguisher only","A spare tire only","A defibrillator"],e:"The equipment list expands as capacity increases."},
+{t:"pax",q:"Interior aisle lights in a public passenger vehicle seating more than 12 occupants must be on:",o:["Between sunset and sunrise","At all times","Only when passengers are boarding","Only in winter"],e:"Aisle lighting behind the driver must be lit from sunset to sunrise so passengers can move safely."},
+{t:"pax",q:"You should begin moving away from a stop only when:",o:["All passengers are seated or safely braced and the doors are closed","The doors are closed, regardless of where passengers are","The schedule requires it","The last passenger has paid"],e:"Most passenger injuries happen inside the vehicle, from moving off before people are settled."},
+{t:"pax",q:"A wheelchair should be secured using:",o:["A four-point tie-down for the chair plus a separate belt for the occupant","The chair's own brakes","A single strap across the chair","The occupant's seatbelt alone"],e:"Securing the device does not secure the person — the occupant needs a lap and shoulder belt of their own."},
+{t:"pax",q:"Smoking in a commercial passenger vehicle is:",o:["Prohibited for both driver and passengers","Allowed for the driver only","Allowed when no passengers are aboard","Allowed with the window open"],e:"It is prohibited as both a health regulation and a fire risk."},
+{t:"pax",q:"A passenger is behaving in a way that endangers others. You should:",o:["Stop in a safe place and deal with it there","Deal with it while continuing to drive","Ignore it to avoid escalation","Speed up to reach the destination sooner"],e:"You are responsible for passenger conduct, but never manage a conflict while the vehicle is moving."},
+{t:"pax",q:"Compared with driving empty, a fully loaded passenger vehicle:",o:["Needs longer stopping distances and gentler cornering","Handles identically","Stops more quickly","Corners better because of the extra weight"],e:"More mass, a higher centre of gravity and unrestrained occupants all call for smoother inputs."},
+{t:"pax",q:"When helping a passenger with a disability, the correct approach is to:",o:["Ask how they would like to be assisted","Take their arm and guide them","Lift them into the vehicle","Wait for them to ask"],e:"Ask first. Assuming what someone needs is both unhelpful and can cause injury."},
+{t:"pax",q:"Where should you stop to let passengers out?",o:["Where they can step out without entering a traffic lane","In the traffic lane if it is quicker","Anywhere the passenger asks","Beside a bike lane"],e:"Never discharge passengers into a live traffic lane or across a bike lane without checking it is clear."},
+{t:"pax",q:"The minimum following distance for a taxi, limo, ambulance or van in good conditions is:",o:["2 seconds","1 second","3 seconds","5 seconds"],e:"Two seconds is the floor in good conditions and should be increased for weather, load and traffic."},
+{t:"pax",q:"Before starting your shift in a passenger vehicle you should check that:",o:["Doors, steps, emergency exits and passenger restraints all work","Only the engine and brakes work","Only the fare meter works","Only the fuel level"],e:"Passenger-carrying equipment is part of the pre-trip inspection, not an optional extra."},
+{t:"pax",q:"Your responsibility for the safety of passengers begins:",o:["From the moment they begin boarding until they are safely off and clear","Only while the vehicle is in motion","Only once they have paid","Only after they are seated"],e:"Boarding and alighting are the highest-risk moments of the whole journey."},
+{t:"pax",q:"Accepting a fare that would require you to break the speed limit or drive dangerously means you should:",o:["Explain that you will drive safely and legally, and refuse the demand","Comply to keep the customer happy","Compromise by speeding only on the highway","Ask the passenger to take responsibility"],e:"The driver is always accountable for how the vehicle is driven, whatever the passenger asks."},
+{t:"pax",q:"When picking up at the curb in traffic, the greatest risk to your passenger is:",o:["A cyclist or vehicle passing on the side where the door opens","The vehicle rolling forward","Rain making the step slippery","The meter being inaccurate"],e:"Check your mirror and blind spot before anyone opens a door — dooring a cyclist is a common and serious collision."},
+{t:"pax",q:"Standing passengers in a small bus must be:",o:["Behind the standee line and clear of the doors and driver","Anywhere in the aisle","Beside the driver for supervision","In the stairwell if seats are full"],e:"Never move off with anyone in the stairwell or forward of the standee line."},
+{t:"pax",q:"Carrying more occupants than the vehicle's rated seating capacity is:",o:["Illegal and unsafe, regardless of the trip length","Acceptable for short trips","Acceptable if everyone is seated","At the driver's discretion"],e:"The rated capacity is a licensing limit and a structural safety limit; exceeding it is never permitted."},
+/* --- buses --- */
+{t:"bus",q:"When approaching a school bus stop, the alternating amber lights are used to:",o:["Warn traffic before you stop to load or unload","Signal that students may cross","Indicate the bus is out of service","Replace the stop arm"],e:"Ambers warn approaching traffic in advance. Reds and the stop arm come on only once you are stopped and loading or unloading."},
+{t:"bus",q:"The school bus danger zone extends roughly how far around the bus?",o:["About 3 metres on all sides","About 1 metre","About 10 metres","Only in front of the bus"],e:"Within roughly 3 metres a child cannot be seen from the driver's seat — most dangerously directly in front."},
+{t:"bus",q:"Students crossing after leaving the bus should walk:",o:["At least 3 metres ahead of the bus, where the driver can see them","Immediately in front of the bumper","Behind the bus","Along the driver's side"],e:"Far enough ahead to be visible over the hood, and only on your signal after you have checked traffic."},
+{t:"bus",q:"Backing a school bus is:",o:["To be avoided, and never done while students are boarding or leaving","Routine at every stop","Fine if the mirrors are clear","Permitted only in daylight"],e:"If backing is truly unavoidable, use a responsible adult spotter outside the bus."},
+{t:"bus",q:"At a railway crossing, a bus must stop:",o:["Between 5 and 15 metres from the nearest rail","At the rail","At least 30 metres back","Only if a train is visible"],e:"Stop in the 5–15 m band, open the door and window, look and listen, then cross without shifting gears."},
+{t:"bus",q:"While crossing railway tracks in a bus you should:",o:["Stay in one gear all the way across","Shift to a lower gear halfway","Shift to neutral","Stop on the tracks if the signal changes"],e:"A missed gear change on the tracks can leave you stalled on the crossing."},
+{t:"bus",q:"Standing passengers on a bus must be:",o:["Behind the standee line and clear of the doors","Anywhere in the aisle","In the stairwell when it is busy","Beside the driver"],e:"The standee line marks where passengers must not stand forward of, for both driver visibility and their own safety."},
+{t:"bus",q:"A bus tends to roll over more easily than a truck because:",o:["It has a high centre of gravity with passengers seated and standing up high","It has fewer axles","It is lighter","It has softer suspension"],e:"Slow well below advisory speeds on ramps and corners, and do your braking before the corner."},
+{t:"bus",q:"You should know how many passengers are on your bus at all times mainly because:",o:["You need the count for an evacuation","It affects the fare","It changes the fuel consumption","It is required for the log"],e:"In an evacuation you must be able to account for everyone who was on board."},
+{t:"bus",q:"When evacuating a bus you should move passengers:",o:["Away from traffic, fire and rail lines to a safe distance","To the nearest shoulder regardless of traffic","Back onto the bus once the danger passes","Only through the front door"],e:"Choose the exit and the assembly point based on where the danger is; know all your exits in advance."},
+{t:"bus",q:"Before opening the door at a bus stop you should:",o:["Check the mirror for cyclists and vehicles passing on the door side","Open it as soon as you are stopped","Rely on passengers to check","Sound the horn"],e:"Passengers stepping into the path of a cyclist is one of the most common bus-stop injuries."},
+{t:"bus",q:"Using the alternating red lights and stop arm when you are not loading or unloading students is:",o:["Prohibited — it teaches drivers to ignore them","Acceptable as a courtesy warning","Required whenever stopped","At the driver's discretion"],e:"Misuse erodes the credibility of the signal that protects children."},
+{t:"bus",q:"When a bus is stopped with red lights flashing and the stop arm out, approaching drivers must:",o:["Stop in both directions unless separated by a median","Slow to 30 km/h","Pass on the left only","Stop only if children are visible"],e:"Traffic must stop in both directions on an undivided road until the lights stop flashing."},
+{t:"bus",q:"Before every trip a bus driver must check that:",o:["Emergency exits, door controls, interior lights and mirrors all work","Only the engine and brakes work","Only the fare box works","Only the tires"],e:"Passenger-related equipment is a mandatory part of a bus pre-trip inspection."},
+{t:"bus",q:"A student drops something beside the bus after getting off. The safest action is:",o:["Keep them in view and instruct them not to reach under or beside the bus","Let them pick it up quickly","Signal them to hurry","Pull away and return later"],e:"Bending down beside the bus puts a child completely out of sight. Keep eye contact and control the situation before moving."},
+{t:"bus",q:"Compared with a car, a loaded bus needs:",o:["Substantially longer stopping distance and more room to turn","The same stopping distance","Less turning room","Shorter stopping distance when full"],e:"Weight, length and off-tracking all work against you."},
+{t:"bus",q:"Passengers should be discouraged from talking to the driver while the bus is moving because:",o:["It is a distraction from the driving task","It is impolite","It slows the schedule","It violates fare rules"],e:"Anything taking your mind off the road is a distraction, however friendly."},
+{t:"bus",q:"Fuel must not be added to a bus:",o:["While passengers are on board","At night","Before a pre-trip inspection","With the engine cold"],e:"Passengers must be off the bus during refuelling because of the fire risk."},
+{t:"bus",q:"When a bus is stopped for loading on a two-lane road, the driver should:",o:["Choose a stop where approaching traffic can see the bus well in advance","Stop wherever the students are waiting","Stop just over a hill crest to shorten the walk","Stop on a curve if it is closer"],e:"Never load where the bus appears suddenly — approaching drivers need long sightlines to stop."},
+{t:"bus",q:"A special activity bus differs from a school bus mainly in that it:",o:["Carries students to activities rather than on regular routes, with its own operating rules","Is always larger","Has no emergency exits","Requires no endorsement"],e:"Both fall under Class 2 or Class 4 unrestricted depending on capacity, with rules for the type of trip."},
+
+/* --- trailers --- */
+{t:"trl",q:"When backing a trailer, you turn the steering wheel:",o:["Toward the direction you want the rear of the trailer to go","The same way as when driving forward","Only after the trailer starts to move","Toward the tractor's rear wheels"],e:"Steering input is effectively reversed. Make small, early corrections."},
+{t:"trl",q:"A jackknife is most often caused by:",o:["Locking the drive or trailer wheels under hard braking","Accelerating too gently","Turning too slowly","Driving with a heavy load"],e:"Locked wheels lose directional grip. Recover by releasing the brakes to get the wheels rolling and steering out of it."},
+{t:"trl",q:"An empty or lightly loaded trailer is more prone to skidding because:",o:["There is less weight pressing the tires onto the road","The brakes are weaker","The trailer is shorter","The tires are colder"],e:"Less weight means less traction and easier wheel lock-up — empty units require gentler braking, not harder."},
+{t:"trl",q:"Trailer sway is best corrected by:",o:["Easing off the accelerator and holding the steering straight","Braking hard","Accelerating firmly","Steering against the sway"],e:"Let the combination settle. Hard braking or counter-steering usually amplifies the oscillation."},
+{t:"trl",q:"Which condition most commonly causes trailer sway?",o:["Too little tongue weight or a rear-heavy load","An evenly balanced load","Over-inflated tires","A short trailer"],e:"Load the heavy items low and over or slightly ahead of the axles."},
+{t:"trl",q:"On a combination vehicle, the blue air line is the:",o:["Service line that applies the trailer brakes","Emergency supply line","Fuel line","Electrical conduit"],e:"Blue is service, red is emergency/supply. Crossing them means the brakes will not work as intended."},
+{t:"trl",q:"The tug test after coupling confirms that:",o:["The fifth wheel jaws are locked around the kingpin","The trailer brakes are released","The landing gear is raised","The air lines are the right length"],e:"Pull gently forward against locked trailer brakes, then also inspect the coupling visually with a light."},
+{t:"trl",q:"Before uncoupling a trailer you must ensure that:",o:["The ground is firm and level and the landing gear will carry the weight","The tractor brakes are released","The trailer is fully loaded","The air lines stay connected"],e:"Soft ground lets the landing gear sink or collapse, dropping the trailer."},
+{t:"trl",q:"Off-tracking on a tractor–trailer combination means you must:",o:["Swing wider and watch the trailer's path in your mirror all the way through the turn","Turn more sharply","Ignore the trailer once the tractor has cleared","Use only the left mirror"],e:"The trailer wheels cut well inside the tractor's path and will climb a curb or strike a pole."},
+{t:"trl",q:"Safety chains on a pintle-hitch trailer are there to:",o:["Hold the trailer if the coupling fails","Carry the electrical connection","Support the tongue weight","Prevent theft"],e:"Cross them under the tongue so they can cradle it if the coupling lets go."},
+{t:"trl",q:"When coupling, the fifth wheel plate should be:",o:["Greased and tilted so the trailer's kingpin can enter cleanly","Dry and clean","Tilted downward at the rear","Locked before backing under"],e:"An ungreased fifth wheel causes hard steering and premature wear; the jaws must be open before you back under."},
+{t:"trl",q:"After coupling and before driving, you should:",o:["Raise the landing gear fully and stow the crank handle","Leave the landing gear partly down for support","Leave the crank handle extended","Drive off and check at the first stop"],e:"A partly lowered leg or a swinging crank handle will catch on a railway crossing or curb."},
+{t:"trl",q:"Which is the greatest risk when a trailer's brakes are out of adjustment?",o:["The tractor does most of the braking, increasing jackknife risk","The trailer will not roll","Fuel consumption increases","Tire wear improves"],e:"Uneven braking between units is a common contributor to loss of control on grades."},
+{t:"trl",q:"Turning a combination vehicle onto a narrow road, you should:",o:["Delay the turn-in so the trailer clears the corner","Turn in as early as possible","Take the corner at speed to reduce off-tracking","Use the shoulder to straighten"],e:"Turning in too early is what puts the trailer over the curb or into a signpost."},
+{t:"trl",q:"When descending a grade with a loaded trailer, you should:",o:["Be in a low gear before you start down and use snub braking","Use the trailer brakes alone","Coast in neutral","Ride the service brakes lightly all the way"],e:"Continuous light pressure causes brake fade — exactly the failure mode that fills runaway lanes."},
+{t:"trl",q:"Cargo shifting in a trailer during transport is primarily the responsibility of:",o:["The driver","The shipper only","The receiver","The carrier's dispatcher"],e:"Even when someone else loaded and sealed it, you are responsible for the load being secure and legal."},
+{t:"trl",q:"A trailer that is loaded too far forward will:",o:["Overload the tractor's axles and can lighten the trailer's braking","Improve traction with no downside","Have no effect on handling","Reduce fuel consumption"],e:"Weight distribution has to respect axle limits at both ends, not just the gross weight."},
+{t:"trl",q:"When you feel the trailer beginning to push the tractor on a slippery descent, you should:",o:["Reduce speed gently and increase your following distance immediately","Brake harder to regain control","Accelerate to straighten the unit","Apply the trailer brake alone"],e:"That push is the beginning of a jackknife. Reduce demand on the brakes rather than adding to it."},
+
+/* --- cargo --- */
+{t:"cargo",q:"The aggregate working load limit of the tiedowns securing a load must be at least:",o:["50% of the weight of the cargo","25% of the weight of the cargo","100% of the weight of the cargo","10% of the weight of the cargo"],e:"Half the working load limit of each end section attached to an anchor point counts toward the aggregate."},
+{t:"cargo",q:"An article of cargo 1.4 m long weighing 400 kg requires at least how many tiedowns?",o:["One","Two","Three","Four"],e:"One tiedown is the minimum for an article up to 1.52 m long and up to 500 kg. Over 500 kg or longer than 1.52 m requires two."},
+{t:"cargo",q:"An article 2.5 m long weighing 900 kg requires at least how many tiedowns?",o:["Two","One","Three","Four"],e:"Two tiedowns are required for articles longer than 1.52 m up to 3.04 m, and for shorter articles over 500 kg."},
+{t:"cargo",q:"You must first inspect your cargo securement after driving approximately:",o:["80 km","240 km","400 km","At the end of the trip"],e:"Check within the first 80 km, then at least every 240 km, every 3 hours, or on a change of duty status — whichever comes first."},
+{t:"cargo",q:"After the initial check, cargo must be re-inspected at least every:",o:["240 km or 3 hours or on a change of duty status","500 km","8 hours","Two days"],e:"Whichever of those comes first governs."},
+{t:"cargo",q:"Who is responsible for ensuring cargo is properly secured?",o:["The driver","The shipper alone","The receiver","The insurance company"],e:"Even a sealed trailer loaded by someone else remains the driver's legal responsibility on the road."},
+{t:"cargo",q:"The purpose of a front-end structure or header board is to:",o:["Stop the load from moving forward into the cab under hard braking","Improve aerodynamics","Support the tarp","Mark the load's height"],e:"It must be undamaged and rated for the load behind it."},
+{t:"cargo",q:"Loading heavy items high in the vehicle is dangerous because it:",o:["Raises the centre of gravity and increases rollover risk","Reduces braking efficiency only","Damages the roof","Has no real effect if secured"],e:"Heavy low, spread over the axles — that is the rule for both stability and axle compliance."},
+{t:"cargo",q:"Exceeding an axle weight limit while staying under the gross vehicle weight limit is:",o:["Still an offence and still unsafe","Acceptable","Only a problem on bridges","Acceptable for short distances"],e:"Axle limits protect road structures and the vehicle's braking and steering; both limits must be met."},
+{t:"cargo",q:"A load that overhangs the rear of the vehicle must be:",o:["Marked with a flag or light so other drivers can see it","Left unmarked if under 2 m","Marked only at night","Painted a bright colour"],e:"Overhang must be made conspicuous, with a light or reflector in place of a flag after dark."},
+{t:"cargo",q:"Tiedowns, chains and straps must be inspected for:",o:["Cuts, cracks, knots, worn stitching and damaged hardware","Colour only","Length only","Manufacturer branding"],e:"A damaged tiedown does not carry its rated working load limit, whatever the tag says."},
+{t:"cargo",q:"Blocking and bracing is used to:",o:["Prevent cargo from moving forward, backward or sideways","Replace the need for tiedowns entirely","Increase the load's height","Reduce the number of axles needed"],e:"It works with tiedowns; blocking against forward movement must meet its own aggregate limit."},
+{t:"cargo",q:"Before loading, the cargo area should be:",o:["Clean, dry and free of debris that could damage the load or reduce friction","Left as found","Wet down","Coated with oil"],e:"Debris and contamination reduce friction between the load and the deck, which is part of what keeps it in place."},
+{t:"cargo",q:"If you discover during a trip that a strap has loosened, you should:",o:["Stop at the next safe location and re-secure the load","Continue and report it on arrival","Reduce speed and carry on","Only stop if the load is visibly moving"],e:"A loose strap is how a load leaves the vehicle. Re-secure it before continuing."},
+{t:"cargo",q:"Overloading a vehicle affects:",o:["Braking, steering, tire life, and the legality of the trip","Fuel consumption only","Nothing if the load is secure","Only the suspension"],e:"An overloaded vehicle cannot stop or steer as designed, and it is an offence."},
+{t:"cargo",q:"A load of loose material such as gravel or sand must be:",o:["Covered or contained so it cannot spill or blow off","Left uncovered for inspection","Piled above the box sides","Wet down only"],e:"Spilled aggregate is a serious hazard to following vehicles, particularly motorcycles."},
+
+/* --- hours of service --- */
+{t:"hos",q:"What is the maximum daily driving time for a commercial driver?",o:["13 hours","11 hours","14 hours","15 hours"],e:"13 hours of driving, within a maximum of 14 hours on duty, and only after taking the required off-duty time."},
+{t:"hos",q:"What is the maximum on-duty time in a day?",o:["14 hours","13 hours","16 hours","12 hours"],e:"On-duty time includes driving plus inspections, loading, waiting and paperwork."},
+{t:"hos",q:"How much off-duty time is required each day?",o:["At least 10 hours, including at least 8 consecutive hours","8 hours total","6 consecutive hours","12 consecutive hours"],e:"At least 10 hours off duty daily, with a block of at least 8 consecutive hours."},
+{t:"hos",q:"Under cycle 1, the maximum on-duty time is:",o:["70 hours in 7 days","60 hours in 7 days","70 hours in 8 days","120 hours in 7 days"],e:"Cycle 1 is 70 hours in 7 days; cycle 2 is 120 hours in 14 days."},
+{t:"hos",q:"Under cycle 2, the maximum on-duty time is:",o:["120 hours in 14 days","70 hours in 14 days","100 hours in 14 days","140 hours in 14 days"],e:"Cycle 2 allows more total hours over a longer period, with its own reset requirements."},
+{t:"hos",q:"A daily log is generally not required if you:",o:["Operate within a 160 km radius of the home terminal and return there each day","Drive fewer than 8 hours","Drive only in daylight","Are self-employed"],e:"The carrier must still keep accurate records of your hours for the exemption to apply."},
+{t:"hos",q:"Which of these counts as on-duty time?",o:["Waiting to be loaded at a shipper","Sleeping in a sleeper berth","Time at home between shifts","A day off"],e:"Waiting, inspecting, loading, fuelling and paperwork are all on duty even though you are not driving."},
+{t:"hos",q:"A daily log must record:",o:["Off duty, sleeper berth, driving, and on duty not driving for each hour","Only driving hours","Only the distance travelled","Only the start and finish times"],e:"Along with carrier and driver details, odometer readings, origin and destination."},
+{t:"hos",q:"If you are within your legal hours but feel too tired to drive safely, you must:",o:["Stop — the limits are a maximum, not a licence to keep driving","Continue until you reach the limit","Take a 15-minute break and continue","Ask the carrier for permission to stop"],e:"Driving while fatigued is an offence in itself, regardless of your remaining hours."},
+{t:"hos",q:"Falsifying a daily log is:",o:["An offence for which the driver and the carrier can both be penalised","A minor paperwork issue","Acceptable to correct a small error","Only an issue at the border"],e:"Log falsification carries serious penalties and undermines the entire fatigue-management system."},
+{t:"hos",q:"How long must a driver keep their daily logs with them?",o:["The current day plus the preceding 14 days","The current day only","The current week only","30 days"],e:"You must be able to produce the current day and the previous 14 days on request."},
+{t:"hos",q:"The primary purpose of hours-of-service rules is to:",o:["Reduce fatigue-related collisions","Limit carrier costs","Standardise pay","Control traffic volumes"],e:"Fatigue is a leading factor in serious commercial vehicle collisions."},
+
+/* --- air brakes --- */
+{t:"air",q:"To drive a vehicle equipped with air brakes you must have:",o:["The code 15 air brake endorsement","A Class 1 licence","Only the correct licence class","A mechanic's certificate"],e:"Code 15 applies to every class and has its own manual, written test and practical test."},
+{t:"air",q:"The low air pressure warning must activate at or before:",o:["60 psi","20 psi","90 psi","120 psi"],e:"At 60 psi you stop at the first safe place — the spring brakes will begin applying on their own as pressure keeps dropping."},
+{t:"air",q:"Spring brakes typically apply automatically when air pressure falls to about:",o:["20 to 45 psi","60 to 70 psi","80 to 90 psi","100 psi"],e:"That is an uncontrolled stop wherever you happen to be, which is why the warning at 60 psi matters so much."},
+{t:"air",q:"The air compressor governor typically cuts out at about:",o:["120 to 135 psi","60 psi","90 psi","150 psi"],e:"It cuts back in around 80–90 psi. Pressures outside these ranges indicate a defect."},
+{t:"air",q:"With the engine off, brakes released, air leakage on a single vehicle should not exceed about:",o:["2 psi per minute","10 psi per minute","6 psi per minute","No leakage is permitted"],e:"Roughly 2 psi/min released and 3 psi/min applied for a single vehicle; add about 1 psi for a combination."},
+{t:"air",q:"Brake lag on an air-braked vehicle adds roughly:",o:["A third of a second, about 10 m at highway speed","Two seconds","No measurable delay","Half a metre"],e:"Air must travel to every brake chamber before the brakes apply — that distance is on top of perception and reaction."},
+{t:"air",q:"Brakes that are out of adjustment are:",o:["A major defect that puts the vehicle out of service","A minor defect to be noted","Acceptable if only one wheel is affected","Only relevant on grades"],e:"Out-of-adjustment brakes cannot generate full force and are a common factor in runaway collisions."},
+{t:"air",q:"Draining the air tanks is necessary to:",o:["Remove accumulated water and oil that can damage the system or freeze","Increase pressure","Test the governor","Clean the compressor"],e:"Water collects from compressed air and can freeze the system solid in winter if not drained."},
+{t:"air",q:"On a long descent, the service brakes should be used:",o:["In firm, intermittent applications while a low gear controls the speed","Continuously with light pressure","Not at all","Only with the trailer brake hand valve"],e:"Continuous light pressure is exactly what overheats the brakes and causes fade."},
+{t:"air",q:"Using the trailer brake hand valve alone to hold a combination on a grade is:",o:["Unsafe — it can overheat the trailer brakes and cause a trailer swing","The recommended technique","Required by law","Only unsafe when empty"],e:"Braking a combination through the trailer alone risks losing the trailer sideways."},
+{t:"air",q:"The parking brake on an air-braked vehicle is held on by:",o:["Spring pressure, released by air pressure","Air pressure applied to the chamber","A mechanical cable","Hydraulic pressure"],e:"That is why a loss of air causes the brakes to apply rather than fail off."},
+{t:"air",q:"You should never use the parking brake when:",o:["The brakes are very hot or wet and could freeze or damage the drums","The vehicle is loaded","Parked on level ground","The engine is running"],e:"Hot brakes can be damaged, and wet brakes can freeze the shoes to the drums in cold weather."},
+{t:"air",q:"An applied leakage test is performed with:",o:["The engine off, pressure built up and the brake pedal fully applied","The engine running at high idle","The parking brake set","The vehicle moving slowly"],e:"It checks for leaks in the application side of the system, which the released test does not reveal."},
+{t:"air",q:"If the low air warning comes on while you are driving, you should:",o:["Stop at the first safe place and not continue until the fault is fixed","Continue to the nearest depot","Pump the brake pedal to build pressure","Increase engine speed and carry on"],e:"Pumping the pedal wastes the air you have left. You have very little distance before the spring brakes apply on their own."},
+/* ==MORE_Q== */
+];
+
+/* ------------------------------------------------------------------ *
+ * Storage
+ * ------------------------------------------------------------------ */
+const SKEY = "bcCommercialStudy.v1";
+function blank(){ return {qstats:{}, cards:{}, quizzes:[], mocks:0}; }
+function loadAll(){
+  try{ return JSON.parse(localStorage.getItem(SKEY)) || {}; }catch(e){ return {}; }
+}
+function load(cls){
+  const all = loadAll();
+  const d = all[cls] || blank();
+  d.qstats = d.qstats||{}; d.cards = d.cards||{}; d.quizzes = d.quizzes||[]; d.mocks = d.mocks||0;
+  return d;
+}
+function save(cls, data){
+  const all = loadAll(); all[cls] = data;
+  try{ localStorage.setItem(SKEY, JSON.stringify(all)); }catch(e){}
+}
+
+/* ------------------------------------------------------------------ *
+ * Helpers
+ * ------------------------------------------------------------------ */
+const $ = s => document.querySelector(s);
+const app = $("#app");
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function pct(n,d){ return d>0 ? Math.round(100*n/d) : 0; }
+
+function questionsFor(cls){
+  const t = new Set(CLASSES[cls].topics);
+  return QUESTIONS.map((q,i)=>Object.assign({}, q, {id:"q"+i})).filter(q=>t.has(q.t));
+}
+function cardsFor(cls){
+  const t = new Set(CLASSES[cls].topics);
+  return CARDS.map((c,i)=>Object.assign({}, c, {id:"c"+i})).filter(c=>t.has(c.t));
+}
+function topicsFor(cls){
+  const present = new Set(questionsFor(cls).map(q=>q.t));
+  return CLASSES[cls].topics.filter(t=>present.has(t));
+}
+
+/* Weight a question for selection: unseen and previously-wrong come first. */
+function weightOf(q, st){
+  const s = st.qstats[q.id];
+  let w;
+  if(!s || !s.seen) w = 7;
+  else if(s.lastWrong) w = 5;
+  else if(s.correct >= 2) w = 0.6;
+  else w = 1.8;
+  return w * (0.75 + Math.random()*0.5);   // jitter so no two quizzes match
+}
+function weightedSample(pool, n, st){
+  const items = pool.slice(), out = [];
+  n = Math.min(n, items.length);
+  for(let k=0;k<n;k++){
+    const w = items.map(q=>weightOf(q, st));
+    let total = w.reduce((a,b)=>a+b,0), r = Math.random()*total, idx = 0;
+    for(let i=0;i<items.length;i++){ r -= w[i]; if(r<=0){ idx = i; break; } idx = i; }
+    out.push(items[idx]); items.splice(idx,1);
+  }
+  return out;
+}
+/* Largest-remainder allocation so every topic is represented proportionally. */
+function allocate(sizes, n){
+  const total = sizes.reduce((a,b)=>a+b,0);
+  if(total === 0) return sizes.map(()=>0);
+  const raw = sizes.map(s => s/total*n);
+  const base = raw.map((v,i) => Math.min(sizes[i], Math.floor(v)));   // never over-allocate a small topic
+  let left = n - base.reduce((a,b)=>a+b,0);
+  const order = raw.map((v,i)=>[v-Math.floor(v), i]).sort((a,b)=>b[0]-a[0]);
+  for(let k=0;k<order.length && left>0;k++){ const i = order[k][1]; if(base[i] < sizes[i]){ base[i]++; left--; } }
+  // any leftovers (topic pools too small) get handed out where there is room
+  let guard = 0;
+  while(left > 0 && guard++ < 500){
+    let moved = false;
+    for(let i=0;i<base.length && left>0;i++){ if(base[i] < sizes[i]){ base[i]++; left--; moved = true; } }
+    if(!moved) break;
+  }
+  return base;
+}
+function buildQuiz(cls, n, restrictTopic){
+  const st = load(cls);
+  let pool = questionsFor(cls);
+  if(restrictTopic) pool = pool.filter(q=>q.t===restrictTopic);
+  const groups = {};
+  pool.forEach(q=>{ (groups[q.t] = groups[q.t] || []).push(q); });
+  const keys = Object.keys(groups);
+  const alloc = allocate(keys.map(k=>groups[k].length), Math.min(n, pool.length));
+  let chosen = [];
+  keys.forEach((k,i)=>{ chosen = chosen.concat(weightedSample(groups[k], alloc[i], st)); });
+  shuffle(chosen);
+  return chosen.map(q=>{
+    const correct = q.o[0];
+    const opts = shuffle(q.o.slice());
+    return {id:q.id, t:q.t, q:q.q, opts, a:opts.indexOf(correct), e:q.e};
+  });
+}
+
+/* ------------------------------------------------------------------ *
+ * Readiness scoring
+ * ------------------------------------------------------------------ */
+function topicStats(cls){
+  const st = load(cls), out = {};
+  topicsFor(cls).forEach(t=>{ out[t] = {seen:0, total:0, correct:0, attempts:0}; });
+  questionsFor(cls).forEach(q=>{
+    const o = out[q.t]; if(!o) return;
+    o.total++;
+    const s = st.qstats[q.id];
+    if(s && s.seen){ o.seen++; o.attempts += s.seen; o.correct += s.correct||0; }
+  });
+  Object.keys(out).forEach(t=>{
+    const o = out[t];
+    o.accuracy = o.attempts ? o.correct/o.attempts : 0;
+    o.coverage = o.total ? o.seen/o.total : 0;
+    // mastery blends how well you did with how much of the topic you've actually seen
+    o.mastery = o.attempts ? Math.round(100 * o.accuracy * (0.55 + 0.45*o.coverage)) : 0;
+  });
+  return out;
+}
+function readiness(cls){
+  const st = load(cls);
+  const pool = questionsFor(cls);
+  const seen = pool.filter(q=>st.qstats[q.id] && st.qstats[q.id].seen).length;
+  const coverage = pool.length ? seen/pool.length : 0;
+
+  let att=0, cor=0;
+  pool.forEach(q=>{ const s=st.qstats[q.id]; if(s){ att+=s.seen||0; cor+=s.correct||0; } });
+  const accuracy = att ? cor/att : 0;
+
+  const full = st.quizzes.filter(z=>z.total===QUIZ_LEN);
+  const last3 = full.slice(-3);
+  const last5 = full.slice(-5);
+  const recentAvg = last5.length ? last5.reduce((a,z)=>a+z.score/z.total,0)/last5.length : 0;
+  const passRate  = last5.length ? last5.filter(z=>z.score>=QUIZ_PASS).length/last5.length : 0;
+
+  const ts = topicStats(cls);
+  const masteries = Object.keys(ts).map(t=>ts[t].mastery);
+  const weakest = masteries.length ? Math.min.apply(null, masteries) : 0;
+
+  // 0–100 overall
+  const score = Math.round(
+      20 * coverage
+    + 30 * (att ? accuracy : 0)
+    + 25 * recentAvg
+    + 15 * passRate
+    + 10 * (weakest/100)
+  );
+
+  const checks = [
+    {ok: full.length >= 3, txt:"Completed at least 3 full "+QUIZ_LEN+"-question quizzes", now: full.length+" of 3"},
+    {ok: last3.length===3 && last3.every(z=>z.score>=QUIZ_PASS), txt:"Last 3 quizzes all scored "+QUIZ_PASS+"/"+QUIZ_LEN+" or better",
+     now: last3.length? last3.map(z=>z.score).join(", ") : "no quizzes yet"},
+    {ok: coverage >= 0.8, txt:"Seen at least 80% of the question bank", now: Math.round(coverage*100)+"% ("+seen+"/"+pool.length+")"},
+    {ok: masteries.length>0 && weakest >= 75, txt:"Every topic at 75% mastery or better", now: masteries.length? "weakest topic "+weakest+"%" : "no data"},
+    {ok: st.mocks >= 1, txt:"Passed at least one mock exam under exam conditions", now: st.mocks+" passed"}
+  ];
+
+  let verdict, tone;
+  if(score >= 85 && checks.filter(c=>c.ok).length >= 4){ verdict="Ready to book the test"; tone="good"; }
+  else if(score >= 65){ verdict="Nearly ready — close the gaps below"; tone="warn"; }
+  else if(score >= 40){ verdict="Making progress — keep drilling"; tone="warn"; }
+  else { verdict="Not ready yet"; tone="bad"; }
+
+  return {score, verdict, tone, checks, coverage, accuracy, recentAvg, passRate, ts, seen, poolSize:pool.length, quizCount:full.length};
+}
+
+/* ------------------------------------------------------------------ *
+ * Views
+ * ------------------------------------------------------------------ */
+let CUR = null;   // current class key
+
+function go(fn){ window.scrollTo(0,0); fn(); }
+function setHome(on){ $("#homeBtn").classList.toggle("hidden", !on); }
+
+function viewClasses(){
+  CUR = null; setHome(false);
+  const order = ["4","3","2","1"];
+  app.innerHTML =
+    '<h1>Which licence are you studying for?</h1>'+
+    '<p class="lede">Each class has its own flashcards, quiz bank and readiness tracker. Progress is saved separately per class on this device.</p>'+
+    '<div class="grid">'+ order.map(k=>{
+      const c = CLASSES[k], r = readiness(k), st = load(k);
+      const done = st.quizzes.filter(z=>z.total===QUIZ_LEN).length;
+      return '<button class="classcard" data-cls="'+k+'">'+
+        '<div class="k"><b>'+c.name+'</b><span class="pill">'+esc(c.sub)+'</span></div>'+
+        '<div class="muted tiny" style="margin:8px 0 10px">'+esc(c.what)+'</div>'+
+        '<div class="row tiny">'+
+          '<span class="pill accent">'+questionsFor(k).length+' questions</span>'+
+          '<span class="pill">'+cardsFor(k).length+' cue cards</span>'+
+          (done ? '<span class="pill '+(r.tone==="good"?"good":r.tone==="bad"?"bad":"warn")+'">readiness '+r.score+'%</span>'
+                : '<span class="pill">not started</span>')+
+        '</div></button>';
+    }).join('')+'</div>'+
+    '<div class="note" style="margin-top:16px"><b>About the source material.</b> This app is built from the topics covered in ICBC\'s '+
+    '<i>Driving Commercial Vehicles — A Guide for Professional Drivers</i>. It is a study aid, not the official manual, and it is not affiliated with ICBC. '+
+    'Read the current official guide at <a href="https://www.icbc.com/driver-licensing/driving-guides/Driving-commercial-vehicles" target="_blank" rel="noopener">icbc.com</a> — '+
+    'rules and figures change, and the manual always wins.</div>';
+  app.querySelectorAll(".classcard").forEach(b=>b.onclick=()=>go(()=>viewModes(b.dataset.cls)));
+}
+
+function viewModes(cls){
+  CUR = cls; setHome(true);
+  const c = CLASSES[cls], r = readiness(cls);
+  app.innerHTML =
+    '<h1>'+c.name+'</h1>'+
+    '<p class="lede">'+esc(c.sub)+' · '+esc(c.chapters)+'</p>'+
+    '<div class="grid">'+
+      '<button class="mode" data-m="cards"><span class="ico">🗂️</span><span>'+
+        '<h3>Cue cards</h3><div class="muted tiny">Work through the key themes and concepts topic by topic. Rate each card and the ones you find hard come back sooner. '+
+        cardsFor(cls).length+' cards across '+topicsFor(cls).length+' topics.</div></span></button>'+
+      '<button class="mode" data-m="quiz"><span class="ico">📝</span><span>'+
+        '<h3>Practice quiz</h3><div class="muted tiny">'+QUIZ_LEN+' questions, '+QUIZ_PASS+' correct to pass — the same bar as the real test. '+
+        'A fresh, rotating set every time, weighted toward what you have not seen and what you got wrong.</div></span></button>'+
+      '<button class="mode" data-m="ready"><span class="ico">📊</span><span>'+
+        '<h3>Am I ready?</h3><div class="muted tiny">A readiness score built from your coverage, accuracy, recent quiz results and weakest topic — '+
+        'plus a mock exam under exam conditions.</div>'+
+        (r.quizCount ? '<div class="row tiny" style="margin-top:8px"><span class="pill '+(r.tone==="good"?"good":r.tone==="bad"?"bad":"warn")+'">'+r.score+'% · '+esc(r.verdict)+'</span></div>' : '')+
+        '</span></button>'+
+    '</div>';
+  const map = {cards:()=>viewCards(cls), quiz:()=>viewQuizSetup(cls), ready:()=>viewReady(cls)};
+  app.querySelectorAll(".mode").forEach(b=>b.onclick=()=>go(map[b.dataset.m]));
+}
+
+/* ---------------- Flashcards ---------------- */
+function viewCards(cls, topic){
+  CUR = cls; setHome(true);
+  const st = load(cls);
+  let deck = cardsFor(cls);
+  if(topic) deck = deck.filter(c=>c.t===topic);
+  // order: rated "again" first, then unseen, then good, then easy
+  const rank = c => { const r = st.cards[c.id]; if(r==="again") return 0; if(!r) return 1; if(r==="good") return 2; return 3; };
+  deck = shuffle(deck).sort((a,b)=>rank(a)-rank(b));
+
+  const tops = topicsFor(cls);
+  let i = 0, flipped = false;
+
+  function draw(){
+    const c = deck[i];
+    app.innerHTML =
+      '<div class="row" style="margin-bottom:10px"><button class="btn ghost tiny" id="back">← '+CLASSES[cls].name+' modes</button></div>'+
+      '<div class="chipbar">'+
+        '<button class="chip" data-t="" aria-pressed="'+(!topic)+'">All topics</button>'+
+        tops.map(t=>'<button class="chip" data-t="'+t+'" aria-pressed="'+(topic===t)+'">'+esc(TOPICS[t])+'</button>').join('')+
+      '</div>'+
+      (deck.length===0 ? '<div class="card">No cards for this topic yet.</div>' :
+      '<div class="qmeta"><span>Card '+(i+1)+' of '+deck.length+'</span><span>'+esc(TOPICS[c.t])+'</span></div>'+
+      '<div class="bar" style="margin-bottom:12px"><i style="width:'+pct(i+1,deck.length)+'%"></i></div>'+
+      '<div class="card fcard" id="fc">'+
+        (flipped
+          ? '<div class="side">Answer</div><div class="prompt-recap">'+c.f+'</div><div class="back">'+c.b+'</div>'
+          : '<div class="side">Prompt — tap to reveal</div><div class="front">'+c.f+'</div>')+
+      '</div>'+
+      '<div class="stick"><div class="row">'+
+        (flipped
+          ? '<button class="btn" data-r="again">Again</button>'+
+            '<button class="btn" data-r="good">Got it</button>'+
+            '<button class="btn primary" data-r="easy">Easy</button>'+
+            '<span class="muted tiny" style="margin-left:auto">Rating decides how soon it comes back</span>'
+          : '<button class="btn primary" id="flip">Reveal answer</button>'+
+            '<button class="btn ghost" id="skip">Skip</button>')+
+      '</div></div>');
+
+    $("#back").onclick = ()=>go(()=>viewModes(cls));
+    app.querySelectorAll(".chip").forEach(b=>b.onclick=()=>go(()=>viewCards(cls, b.dataset.t || undefined)));
+    if(deck.length===0) return;
+    const fc = $("#fc"); if(fc) fc.onclick = ()=>{ flipped = !flipped; draw(); };
+    const fl = $("#flip"); if(fl) fl.onclick = ()=>{ flipped = true; draw(); };
+    const sk = $("#skip"); if(sk) sk.onclick = next;
+    app.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{
+      const d = load(cls); d.cards[c.id] = b.dataset.r; save(cls, d);
+      st.cards[c.id] = b.dataset.r;
+      next();
+    });
+  }
+  function next(){
+    flipped = false;
+    if(i < deck.length-1){ i++; draw(); }
+    else finish();
+  }
+  function finish(){
+    const d = load(cls);
+    const total = deck.length;
+    const again = deck.filter(c=>d.cards[c.id]==="again").length;
+    app.innerHTML =
+      '<h1>Deck complete</h1>'+
+      '<p class="lede">You worked through '+total+' card'+(total===1?"":"s")+'.'+(again? ' '+again+' are marked <b>Again</b> and will come up first next time.' : '')+'</p>'+
+      '<div class="row">'+
+        '<button class="btn primary" id="again2">Run the deck again</button>'+
+        '<button class="btn" id="toquiz">Take a quiz</button>'+
+        '<button class="btn ghost" id="back2">Back to modes</button>'+
+      '</div>';
+    $("#again2").onclick = ()=>go(()=>viewCards(cls, topic));
+    $("#toquiz").onclick = ()=>go(()=>viewQuizSetup(cls));
+    $("#back2").onclick = ()=>go(()=>viewModes(cls));
+  }
+  draw();
+}
+
+/* ---------------- Quiz ---------------- */
+function viewQuizSetup(cls){
+  CUR = cls; setHome(true);
+  const st = load(cls), pool = questionsFor(cls);
+  const unseen = pool.filter(q=>!st.qstats[q.id] || !st.qstats[q.id].seen).length;
+  const wrong  = pool.filter(q=>st.qstats[q.id] && st.qstats[q.id].lastWrong).length;
+  const n = st.quizzes.filter(z=>z.total===QUIZ_LEN).length + 1;
+  app.innerHTML =
+    '<div class="row" style="margin-bottom:10px"><button class="btn ghost tiny" id="back">← '+CLASSES[cls].name+' modes</button></div>'+
+    '<h1>Quiz '+n+'</h1>'+
+    '<p class="lede">'+QUIZ_LEN+' questions drawn fresh from a bank of '+pool.length+', spread across all '+topicsFor(cls).length+' topics. '+
+    'You need <b>'+QUIZ_PASS+' correct to pass</b> — the same 80% bar as the real knowledge test.</p>'+
+    '<div class="card"><div class="row" style="justify-content:space-between">'+
+      '<div class="kpi"><span class="n">'+unseen+'</span><span class="muted tiny">questions you have never seen</span></div>'+
+      '<div class="kpi"><span class="n">'+wrong+'</span><span class="muted tiny">you got wrong last time</span></div>'+
+      '<div class="kpi"><span class="n">'+(pool.length-unseen)+'</span><span class="muted tiny">already attempted</span></div>'+
+    '</div></div>'+
+    '<div class="card" style="margin-top:12px">'+
+      '<h3 style="margin-top:0">Feedback style</h3>'+
+      '<label class="row" style="gap:8px;cursor:pointer"><input type="checkbox" id="instant" checked>'+
+      '<span>Show the answer and explanation after each question <span class="muted tiny">(turn off for exam conditions)</span></span></label>'+
+    '</div>'+
+    '<div class="stick"><button class="btn primary" id="start">Start quiz</button></div>';
+  $("#back").onclick = ()=>go(()=>viewModes(cls));
+  $("#start").onclick = ()=>go(()=>runQuiz(cls, {instant: $("#instant").checked, mock:false}));
+}
+
+function runQuiz(cls, opt){
+  CUR = cls; setHome(true);
+  const topicOnly = opt.topic || null;
+  const len = topicOnly ? Math.min(10, questionsFor(cls).filter(q=>q.t===topicOnly).length) : QUIZ_LEN;
+  const qs = buildQuiz(cls, len, topicOnly);
+  const answers = new Array(qs.length).fill(null);
+  const started = Date.now();
+  let i = 0, revealed = false;
+
+  function draw(){
+    const q = qs[i];
+    const letters = ["A","B","C","D","E"];
+    app.innerHTML =
+      '<div class="qmeta">'+
+        '<span>Question '+(i+1)+' of '+qs.length+(topicOnly?' · drill':'')+'</span>'+
+        '<span>'+esc(TOPICS[q.t])+'</span>'+
+      '</div>'+
+      '<div class="bar" style="margin-bottom:16px"><i style="width:'+pct(i,qs.length)+'%"></i></div>'+
+      '<div class="qtext">'+esc(q.q)+'</div>'+
+      '<div id="opts">'+ q.opts.map((o,k)=>
+        '<button class="opt" data-k="'+k+'"><span class="lt">'+letters[k]+'</span><span>'+esc(o)+'</span></button>').join('') +'</div>'+
+      '<div id="fb"></div>'+
+      '<div class="stick"><div class="row">'+
+        '<button class="btn ghost tiny" id="quit">Quit quiz</button>'+
+        '<span style="margin-left:auto"></span>'+
+        '<button class="btn primary hidden" id="next">'+(i===qs.length-1?"See results":"Next question")+'</button>'+
+      '</div></div>';
+
+    $("#quit").onclick = ()=>{ if(confirm("Quit this quiz? Your answers so far will not be scored.")) go(()=>viewModes(cls)); };
+    $("#next").onclick = advance;
+    app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>choose(parseInt(b.dataset.k,10)));
+    // restore state if returning to an answered question
+    if(answers[i] !== null){ paint(answers[i]); }
+  }
+  function paint(pick){
+    const q = qs[i];
+    const btns = app.querySelectorAll(".opt");
+    btns.forEach(b=>b.disabled = true);
+    if(opt.instant){
+      btns.forEach((b,k)=>{
+        if(k===q.a) b.classList.add("correct");
+        else if(k===pick) b.classList.add("wrong");
+      });
+      $("#fb").innerHTML = '<div class="expl"><b>'+(pick===q.a?"Correct.":"Not quite — the answer is "+esc(q.opts[q.a])+".")+'</b> '+esc(q.e)+'</div>';
+    }else{
+      btns[pick].classList.add("picked");
+    }
+    revealed = true;
+    $("#next").classList.remove("hidden");
+  }
+  function choose(k){
+    if(answers[i] !== null) return;
+    answers[i] = k;
+    const q = qs[i], right = (k===q.a);
+    const d = load(cls);
+    const s = d.qstats[q.id] || {seen:0, correct:0, wrong:0, lastWrong:false};
+    s.seen++; if(right) s.correct++; else s.wrong++;
+    s.lastWrong = !right;
+    d.qstats[q.id] = s; save(cls, d);
+    paint(k);
+  }
+  function advance(){
+    if(i < qs.length-1){ i++; revealed=false; draw(); window.scrollTo(0,0); }
+    else results();
+  }
+  function results(){
+    const score = qs.reduce((a,q,k)=>a + (answers[k]===q.a ? 1 : 0), 0);
+    const passed = qs.length===QUIZ_LEN ? score >= QUIZ_PASS : score/qs.length >= 0.8;
+    const secs = Math.round((Date.now()-started)/1000);
+
+    const byTopic = {};
+    qs.forEach((q,k)=>{ const o = byTopic[q.t] = byTopic[q.t]||{c:0,t:0}; o.t++; if(answers[k]===q.a) o.c++; });
+
+    const d = load(cls);
+    d.quizzes.push({score, total:qs.length, at:Date.now(), mock:!!opt.mock, secs});
+    if(d.quizzes.length > 40) d.quizzes = d.quizzes.slice(-40);
+    if(opt.mock && passed) d.mocks++;
+    save(cls, d);
+
+    const missed = qs.map((q,k)=>({q, pick:answers[k]})).filter(x=>x.pick!==x.q.a);
+
+    app.innerHTML =
+      '<div class="card" style="text-align:center">'+
+        '<div class="muted tiny" style="letter-spacing:.09em;text-transform:uppercase">'+(opt.mock?"Mock exam":"Quiz")+' result</div>'+
+        '<div class="score" style="margin:8px 0;color:'+(passed?"var(--good)":"var(--bad)")+'">'+score+' / '+qs.length+'</div>'+
+        '<div><span class="pill '+(passed?"good":"bad")+'">'+(passed?"PASS":"NOT A PASS")+'</span> '+
+        '<span class="pill">'+pct(score,qs.length)+'%</span> '+
+        (qs.length===QUIZ_LEN?'<span class="pill">'+QUIZ_PASS+' needed</span> ':'')+
+        '<span class="pill">'+Math.floor(secs/60)+'m '+(secs%60)+'s</span></div>'+
+        (qs.length===QUIZ_LEN
+          ? '<div class="muted tiny" style="margin-top:10px">'+(passed
+              ? 'That is at or above the 80% pass mark. Repeat it a few times on fresh question sets before you book.'
+              : 'You needed '+(QUIZ_PASS-score)+' more. Review the misses below, then run the cue cards for your weak topics.')+'</div>'
+          : '')+
+      '</div>'+
+
+      '<h2 style="margin-top:22px">By topic</h2>'+
+      '<div class="tlist">'+ Object.keys(byTopic).sort((a,b)=>byTopic[a].c/byTopic[a].t - byTopic[b].c/byTopic[b].t).map(t=>{
+        const o = byTopic[t], p = pct(o.c,o.t);
+        return '<div class="trow"><span>'+esc(TOPICS[t])+'</span><span class="muted tiny">'+o.c+'/'+o.t+'</span>'+
+               '<div class="bar '+(p>=80?"good":p>=60?"warn":"bad")+'"><i style="width:'+p+'%"></i></div></div>';
+      }).join('') +'</div>'+
+
+      (missed.length ?
+        '<h2 style="margin-top:24px">Review your '+missed.length+' miss'+(missed.length===1?"":"es")+'</h2>'+
+        missed.map(x=>
+          '<div class="card" style="margin-bottom:10px">'+
+            '<div class="muted tiny">'+esc(TOPICS[x.q.t])+'</div>'+
+            '<div style="font-weight:600;margin:4px 0 8px">'+esc(x.q.q)+'</div>'+
+            '<div class="tiny" style="color:var(--bad)">You chose: '+esc(x.pick===null?"no answer":x.q.opts[x.pick])+'</div>'+
+            '<div class="tiny" style="color:var(--good);margin-bottom:6px">Correct: '+esc(x.q.opts[x.q.a])+'</div>'+
+            '<div class="expl">'+esc(x.q.e)+'</div>'+
+          '</div>').join('')
+        : '<div class="card" style="margin-top:20px"><b>A clean sheet.</b> Every question correct.</div>')+
+
+      '<div class="stick"><div class="row">'+
+        '<button class="btn primary" id="again">New quiz (fresh questions)</button>'+
+        '<button class="btn" id="ready">Check readiness</button>'+
+        '<button class="btn ghost" id="modes">Modes</button>'+
+      '</div></div>';
+
+    $("#again").onclick = ()=>go(()=>viewQuizSetup(cls));
+    $("#ready").onclick = ()=>go(()=>viewReady(cls));
+    $("#modes").onclick = ()=>go(()=>viewModes(cls));
+  }
+  draw();
+}
+
+/* ---------------- Readiness ---------------- */
+function viewReady(cls){
+  CUR = cls; setHome(true);
+  const r = readiness(cls);
+  const st = load(cls);
+  const tops = Object.keys(r.ts).sort((a,b)=>r.ts[a].mastery - r.ts[b].mastery);
+  const weak = tops.filter(t=>r.ts[t].mastery < 75).slice(0,4);
+  const recent = st.quizzes.filter(z=>z.total===QUIZ_LEN).slice(-6).reverse();
+
+  app.innerHTML =
+    '<div class="row" style="margin-bottom:10px"><button class="btn ghost tiny" id="back">← '+CLASSES[cls].name+' modes</button></div>'+
+    '<h1>Am I ready?</h1>'+
+    '<div class="card">'+
+      '<div class="gauge"><div class="ring" style="--p:'+r.score+'"><b>'+r.score+'</b></div>'+
+      '<div><span class="pill '+(r.tone==="good"?"good":r.tone==="bad"?"bad":"warn")+'">'+esc(r.verdict)+'</span></div></div>'+
+      '<div class="row tiny muted" style="justify-content:center;margin-top:6px">'+
+        '<span>Coverage '+Math.round(r.coverage*100)+'%</span>·'+
+        '<span>Overall accuracy '+Math.round(r.accuracy*100)+'%</span>·'+
+        '<span>Recent quiz average '+Math.round(r.recentAvg*100)+'%</span>'+
+      '</div>'+
+    '</div>'+
+
+    '<h2 style="margin-top:22px">Readiness checklist</h2>'+
+    '<div class="card">'+ r.checks.map(c=>
+      '<div class="check"><span class="m '+(c.ok?"y":"n")+'">'+(c.ok?"✓":"")+'</span>'+
+      '<span><div>'+esc(c.txt)+'</div><div class="muted tiny">'+esc(c.now)+'</div></span></div>').join('') +'</div>'+
+
+    '<h2 style="margin-top:22px">Topic mastery</h2>'+
+    '<div class="card"><div class="tlist">'+ tops.map(t=>{
+      const o = r.ts[t], p = o.mastery;
+      return '<div class="trow"><span>'+esc(TOPICS[t])+'</span>'+
+        '<span class="muted tiny">'+p+'% · seen '+o.seen+'/'+o.total+'</span>'+
+        '<div class="bar '+(p>=80?"good":p>=60?"warn":"bad")+'"><i style="width:'+p+'%"></i></div></div>';
+    }).join('') +'</div>'+
+    '<div class="muted tiny" style="margin-top:10px">Mastery combines how often you answer a topic correctly with how much of that topic you have actually seen — '+
+    'a perfect score on two questions out of twenty is not mastery.</div></div>'+
+
+    (weak.length ?
+      '<h2 style="margin-top:22px">Work on these next</h2><div class="grid">'+ weak.map(t=>
+        '<div class="card"><div class="row" style="justify-content:space-between;align-items:center">'+
+          '<div><b>'+esc(TOPICS[t])+'</b><div class="muted tiny">'+r.ts[t].mastery+'% mastery · '+r.ts[t].seen+' of '+r.ts[t].total+' questions seen</div></div>'+
+          '<div class="row"><button class="btn tiny" data-drill="'+t+'">Drill 10</button>'+
+          '<button class="btn ghost tiny" data-cards="'+t+'">Cue cards</button></div>'+
+        '</div></div>').join('') +'</div>' : '')+
+
+    (recent.length ?
+      '<h2 style="margin-top:22px">Recent full quizzes</h2><div class="card"><div class="tlist">'+ recent.map(z=>{
+        const p = pct(z.score,z.total);
+        return '<div class="trow"><span>'+new Date(z.at).toLocaleDateString()+(z.mock?' · mock exam':'')+'</span>'+
+          '<span class="pill '+(z.score>=QUIZ_PASS?"good":"bad")+'">'+z.score+'/'+z.total+'</span>'+
+          '<div class="bar '+(z.score>=QUIZ_PASS?"good":"bad")+'"><i style="width:'+p+'%"></i></div></div>';
+      }).join('') +'</div></div>' : '')+
+
+    '<h2 style="margin-top:22px">Mock exam</h2>'+
+    '<div class="card"><p style="margin-top:0">'+QUIZ_LEN+' questions, no feedback until the end, timed — as close to the real thing as this app gets. '+
+    'Passing one is the last item on the checklist.</p>'+
+    '<div class="row"><button class="btn primary" id="mock">Start mock exam</button>'+
+    '<span class="muted tiny">Mock exams passed: '+st.mocks+'</span></div></div>'+
+
+    '<div class="row" style="margin-top:22px"><button class="btn ghost tiny" id="reset">Reset '+CLASSES[cls].name+' progress</button></div>';
+
+  $("#back").onclick = ()=>go(()=>viewModes(cls));
+  $("#mock").onclick = ()=>go(()=>runQuiz(cls, {instant:false, mock:true}));
+  app.querySelectorAll("[data-drill]").forEach(b=>b.onclick=()=>go(()=>runQuiz(cls,{instant:true, mock:false, topic:b.dataset.drill})));
+  app.querySelectorAll("[data-cards]").forEach(b=>b.onclick=()=>go(()=>viewCards(cls, b.dataset.cards)));
+  $("#reset").onclick = ()=>{
+    if(confirm("Erase all saved progress for "+CLASSES[cls].name+"? This cannot be undone.")){
+      save(cls, blank()); go(()=>viewReady(cls));
+    }
+  };
+}
+
+/* ------------------------------------------------------------------ *
+ * Boot
+ * ------------------------------------------------------------------ */
+$("#homeBtn").onclick = ()=>go(viewClasses);
+$("#themeBtn").onclick = ()=>{
+  const cur = document.documentElement.getAttribute("data-theme");
+  const next = cur === "dark" ? "light" : cur === "light" ? "" : "dark";
+  if(next) document.documentElement.setAttribute("data-theme", next);
+  else document.documentElement.removeAttribute("data-theme");
+  try{ localStorage.setItem(SKEY+".theme", next); }catch(e){}
+};
+try{ const t = localStorage.getItem(SKEY+".theme"); if(t) document.documentElement.setAttribute("data-theme", t); }catch(e){}
+
+viewClasses();
+</script>
+</body>
+</html>
